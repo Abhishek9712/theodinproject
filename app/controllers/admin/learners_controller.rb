@@ -30,7 +30,7 @@ module Admin
     end
     def leaderboard
       @learners = User
-        .left_joins(:project_submissions)
+        .joins(:project_submissions)
         .where(project_submissions: { is_approved: true })
         .group('users.id', 'users.username')
         .select('users.id, users.username, COUNT(project_submissions.id) AS approved_count')
