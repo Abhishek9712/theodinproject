@@ -28,6 +28,16 @@ module Admin
       @learner.destroy
       redirect_to admin_learners_path, notice: 'Learner deleted'
     end
+    def leaderboard
+      @learners = User
+        .left_joins(:project_submissions)
+        .where(project_submissions: { is_approved: true })
+        .group('users.id', 'users.username')
+        .select('users.id, users.username, COUNT(project_submissions.id) AS approved_count')
+        .order('approved_count DESC')
+    end
+
+ 
 
     private
 

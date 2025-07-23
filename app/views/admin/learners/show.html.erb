@@ -63,9 +63,13 @@
         </div>
       <% end %>
 
-      <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-        <dt class="text-sm font-medium text-gray-800 dark:text-gray-200">Mobile number</dt>
-        <dd class="text-sm text-gray-700 dark:text-gray-300 sm:col-span-2"><%= @learner.mobile_number %></dd>
+      <div class=" px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+        <dt class="text-sm font-medium text-gray-800 dark:text-gray-200">mobile_number</dt>
+        <dd class="text-sm text-gray-700 dark:text-gray-300 sm:col-span-2"><%= @learner.mobile_number %> &nbsp;&nbsp;&nbsp;<%= link_to "↗️", "https://wa.me/91#{@learner.mobile_number}",
+    target: "_blank",
+    rel: "noopener",
+    class: "text-sm text-gray-700 dark:text-gray-300 sm:col-span-2 " %></dd>
+      
       </div>
 
       <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">

@@ -1,0 +1,28 @@
+<div class="flex space-x-6 border-b border-gray-200 dark:border-gray-700 mb-4">
+  <%= link_to 'Learners', admin_learners_path,
+    class: "py-2 px-4 border-b-2 font-medium text-sm #{current_page?(admin_learners_path) ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-blue-600 hover:border-blue-500'}" %>
+
+  <%= link_to 'Leaderboard', leaderboard_admin_learners_path,
+    class: "py-2 px-4 border-b-2 font-medium text-sm #{current_page?(leaderboard_admin_learners_path) ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-blue-600 hover:border-blue-500'}" %>
+   </div>
+
+<div class="overflow-x-auto rounded-lg shadow-lg">
+  <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 bg-white dark:bg-gray-900">
+    <thead class="bg-gray-100 dark:bg-gray-800">
+      <tr>
+        <th scope="col" class="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">S.No</th>
+        <th scope="col" class="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">Username</th>
+        <th scope="col" class="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">Approved Projects</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+      <% @learners.each_with_index do |learner, index| %>
+        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800">
+          <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200"><%= index + 1 %></td>
+          <td class="px-4 py-2 text-sm text-blue-600 dark:text-blue-400 font-medium"><%= learner.username %></td>
+          <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200"><%= learner.approved_count %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
