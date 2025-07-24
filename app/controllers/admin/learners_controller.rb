@@ -3,11 +3,11 @@ module Admin
     before_action :authorize_admin, only: %i[destroy]
 
     def index
-      if params[:search_term].present?
-        users = User.search_by(params[:search_term]).order(created_at: :desc)
-      else
-        users = User.order(created_at: :desc)
-      end
+      users = if params[:search_term].present?
+                User.search_by(params[:search_term]).order(created_at: :desc)
+              else
+                User.order(created_at: :desc)
+              end
 
       @pagy, @learners = pagy(users, items: 20)
     end
@@ -28,6 +28,7 @@ module Admin
       @learner.destroy
       redirect_to admin_learners_path, notice: 'Learner deleted'
     end
+
     def leaderboard
       @learners = User
         .joins(:project_submissions)
@@ -36,8 +37,6 @@ module Admin
         .select('users.id, users.username, COUNT(project_submissions.id) AS approved_count')
         .order('approved_count DESC')
     end
-
- 
 
     private
 

@@ -19,6 +19,8 @@
               <tr class="text-gray-800 dark:text-gray-300">
                 <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold sm:pl-0">Username</th>
                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Email</th>
+                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">mobile_number</th>
+
                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Lesson</th>
                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold" >Repo Url</th>
                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold" >Image</th>
@@ -36,6 +38,17 @@
                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 dark:text-gray-300 sm:pl-0">
                   <%= submission.user.email %>
                 </td>
+                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
+                    
+        
+        <%= submission.user.mobile_number %> &nbsp;&nbsp;&nbsp;<%= link_to "↗️", "https://wa.me/91#{submission.user.mobile_number}",
+    target: "_blank",
+    rel: "noopener",
+    class: "text-sm text-gray-700 dark:text-gray-300 sm:col-span-2 " %>
+      
+      
+
+                    </td>
                 <td class="px-3 py-4 text-sm text-gray-700 dark:text-gray-300">
                   <%= submission.lesson.title %>
                 </td>
@@ -66,7 +79,7 @@
         </div>
       </div>
       <div class="pt-4">
-        <%# <%= render PaginationComponent.new(pagy: @pagy, resource_name: 'approvals') %>
+        <%= render PaginationComponent.new(pagy: @pagy, resource_name: 'approvals') %>
       </div>
     <% else %>
       <div class="mt-6 flex flex-col items-center space-y-2 pt-10">

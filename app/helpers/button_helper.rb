@@ -13,6 +13,6 @@ module ButtonHelper
 
   def chat_button
     link_to 'Open SLACK', DATAMONK_CHAT_URL, class: 'button button--secondary px-4', target: '_blank',
-                                               rel: 'noreferrer'
+                                             rel: 'noreferrer'
   end
 end

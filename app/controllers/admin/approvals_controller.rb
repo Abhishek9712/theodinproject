@@ -5,6 +5,7 @@ module Admin
 
     def index
       @submissions = ProjectSubmission.order(created_at: :desc)
+       @pagy, @submissions = pagy(@submissions, items: 20)
     end
 
     def approve
@@ -15,8 +16,7 @@ module Admin
       update_submission(false, 'Submission rejected!')
     end
 
-    def show
-    end
+    def show; end
 
     private
 

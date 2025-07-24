@@ -156,8 +156,6 @@ course.add_section do |section|
     data_engineering_lessons.fetch('kafka_Guide'),
     data_engineering_lessons.fetch('Spark_guide'),
     data_engineering_lessons.fetch('Distributed Data Processing Project')
-
-
   )
 end
 
