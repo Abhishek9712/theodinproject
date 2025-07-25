@@ -31,9 +31,9 @@ module Admin
 
   def leaderboard
         sql = <<-SQL
-      SELECT ps.user_id, u.username, ps.is_approved, ps.max_lesson_id, l.github_path
+      SELECT ps.user_id, u.username,  ps.max_lesson_id, l.github_path
       FROM (
-        SELECT user_id, is_approved, MAX(lesson_id) AS max_lesson_id
+        SELECT user_id, MAX(lesson_id) AS max_lesson_id
         FROM project_submissions
         WHERE is_approved = true
         GROUP BY user_id, is_approved
