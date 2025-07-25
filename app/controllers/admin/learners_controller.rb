@@ -3,11 +3,11 @@ module Admin
     before_action :authorize_admin, only: %i[destroy]
 
     def index
-      if params[:search_term].present?
-        users = User.search_by(params[:search_term]).order(created_at: :desc)
-      else
-        users = User.order(created_at: :desc)
-      end
+      users = if params[:search_term].present?
+                User.search_by(params[:search_term]).order(created_at: :desc)
+              else
+                User.order(created_at: :desc)
+              end
 
       @pagy, @learners = pagy(users, items: 20)
     end
@@ -28,6 +28,33 @@ module Admin
       @learner.destroy
       redirect_to admin_learners_path, notice: 'Learner deleted'
     end
+
+  def leaderboard
+        sql = <<-SQL
+      SELECT ps.user_id, u.username,  ps.max_lesson_id, l.github_path
+      FROM (
+        SELECT user_id, MAX(lesson_id) AS max_lesson_id
+        FROM project_submissions
+        WHERE is_approved = true
+        GROUP BY user_id, is_approved
+      ) ps
+      JOIN users u ON ps.user_id = u.id
+      JOIN lessons l ON ps.max_lesson_id = l.id
+      ORDER BY ps.max_lesson_id DESC;
+    SQL
+
+    @leaderboard = ActiveRecord::Base.connection.exec_query(sql).to_a
+
+
+
+      
+  end
+
+
+
+
+
+  
 
     private
 

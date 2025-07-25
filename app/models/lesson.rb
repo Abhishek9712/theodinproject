@@ -72,7 +72,7 @@ class Lesson < ApplicationRecord
   private
 
     def first_project_position
-      Lesson.where(course_id: course.id, is_project: true).order(:position).pluck(:position).first || 1
+      Lesson.where(course_id: course.id, is_project: true).order(:position).pick(:position) || 1
     end
 
     def slug_candidates

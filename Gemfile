@@ -8,6 +8,7 @@ gem 'aasm', '~> 5.3'
 gem 'barnes', '~> 0.0'
 gem 'bootsnap', '~> 1.18', require: false
 gem 'classy-yaml', '~> 1.2'
+gem 'country_state_select', '~> 3.0', '>= 3.0.1'
 gem 'cssbundling-rails', '~> 1.4'
 gem 'debug', '~> 1.10'
 gem 'devise', '~> 4.9'
@@ -51,7 +52,6 @@ gem 'stackprof', '~> 0.2'
 gem 'stimulus-rails', '~> 1.3'
 gem 'turbo-rails', '~> 2.0'
 gem 'view_component', '~> 3.16'
-gem 'country_state_select', '~> 3.0', '>= 3.0.1'
 
 # https://github.com/jamesmartin/inline_svg/issues/151
 gem 'inline_svg', '~> 1.10'

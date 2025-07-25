@@ -20,7 +20,7 @@ RSpec.describe User::LearningGoalComponent, type: :component do
       render_inline(component)
 
       expect(page).to have_link(
-        "Profile",
+        'Profile',
         href: '/users/profile/'
       )
     end

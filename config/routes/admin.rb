@@ -7,18 +7,22 @@ namespace :admin do # rubocop:disable Metrics/BlockLength
   root to: 'dashboard#show'
   resource :dashboard, only: :show, controller: :dashboard
     resources :approvals, only: %i[index show] do
-    member do
-      patch :approve
-      patch :reject
+      member do
+        patch :approve
+        patch :reject
+      end
     end
-  end
   authenticate :admin_user do
     mount Sidekiq::Web => '/sidekiq'
     mount Flipper::UI.app(Flipper) => '/feature_flags', as: :feature_flags
   end
 
   resources :flags, only: %i[index show update]
-  resources :learners, only: %i[index show destroy]
+  resources :learners, only: %i[index show destroy] do
+    collection do
+      get :leaderboard
+    end
+  end
   resources :announcements
   resource :two_factor_authentication, only: %i[new create], controller: :two_factor_authentication
 
@@ -45,5 +49,4 @@ namespace :admin do # rubocop:disable Metrics/BlockLength
     resources :paths, only: :show
     resources :users, only: :index
   end
-
 end
