@@ -29,24 +29,26 @@ module Admin
       redirect_to admin_learners_path, notice: 'Learner deleted'
     end
 
-    def leaderboard
-        latest_subquery = ProjectSubmission
-        .select('DISTINCT ON (user_id) project_submissions.id, project_submissions.user_id, project_submissions.lesson_id')
-        .where(is_approved: true)
-        .order('user_id, created_at DESC')
+  def leaderboard
+        sql = <<-SQL
+      SELECT ps.user_id, u.username, ps.is_approved, ps.max_lesson_id, l.github_path
+      FROM (
+        SELECT user_id, is_approved, MAX(lesson_id) AS max_lesson_id
+        FROM project_submissions
+        WHERE is_approved = true
+        GROUP BY user_id, is_approved
+      ) ps
+      JOIN users u ON ps.user_id = u.id
+      JOIN lessons l ON ps.max_lesson_id = l.id
+      ORDER BY ps.max_lesson_id DESC;
+    SQL
 
-      @learners = User
-        .joins(:project_submissions)
-        .joins("INNER JOIN (#{latest_subquery.to_sql}) latest_sub ON latest_sub.user_id = users.id")
-        .joins('INNER JOIN lessons ON lessons.id = latest_sub.lesson_id')
-        .joins('INNER JOIN sections ON sections.id = lessons.section_id')
-        .joins('INNER JOIN courses ON courses.id = sections.course_id')
-        .where(project_submissions: { is_approved: true })
-        .group('users.id, users.username, lessons.title, sections.title, courses.title')
-        .select('users.id, users.username, COUNT(project_submissions.id) AS approved_count, lessons.title AS lesson_title, sections.title AS section_title, courses.title AS course_title')
-        .order('approved_count DESC')
+    @leaderboard = ActiveRecord::Base.connection.exec_query(sql).to_a
+
+
+
       
-    end
+  end
 
 
 
