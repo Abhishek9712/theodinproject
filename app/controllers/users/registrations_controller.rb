@@ -2,7 +2,9 @@ class Users::RegistrationsController < Devise::RegistrationsController
   def create
     super
 
-    
+    if resource.persisted? && ENV['STAGING'].nil?
+      UserMailer.send_welcome_email_to(resource).deliver_later
+    end
   end
 
   protected
