@@ -32,7 +32,19 @@ module Admin
 
     def update_submission(status, message)
       @project_submission.update(is_approved: status)
+
+      if status
+        user = @project_submission.user
+        user.increment!(:monkcoins)
+
+        if @project_submission.lesson_id == 2 && user.refer_by.present?
+          referring_user = User.find_by(username: user.refer_by)
+          referring_user.increment!(:monkcoins) if referring_user
+        end
+      end
+
       redirect_to admin_approvals_path, notice: message
     end
+
   end
 end

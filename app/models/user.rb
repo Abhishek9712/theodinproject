@@ -7,6 +7,8 @@ class User < ApplicationRecord
          :rememberable, :trackable, :validatable,
          :omniauthable, omniauth_providers: %i[github google]
 
+  validate :refer_by_must_exist, if: -> { refer_by.present? }
+
   validates :email, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :username, length: { in: 2..100 }
   validates :mobile_number,
@@ -109,6 +111,12 @@ class User < ApplicationRecord
   end
 
   private
+
+  def refer_by_must_exist
+    unless User.exists?(username: refer_by)
+      errors.add(:refer_by, "must be a valid existing username")
+    end
+  end
 
   def last_lesson_completed
     lesson_completions.order(created_at: :asc).last

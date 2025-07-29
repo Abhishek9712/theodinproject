@@ -3,34 +3,23 @@
   <%= render 'leaderboard' %>
 </div>
 
-<div class="overflow-x-auto rounded-lg shadow-lg">
-  <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 bg-white dark:bg-gray-900">
-    <thead class="bg-gray-100 dark:bg-gray-800">
-      <tr>
-        
-        <th scope="col" class="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">Username</th>
+<h1 class="text-xl font-bold mb-4"> Monkcoin Leaderboard</h1>
 
-        <th scope="col" class="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">github_path</th>
+<table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 bg-white dark:bg-gray-900">
+  <thead class="bg-gray-100 dark:bg-gray-800">
+    <tr>
+      <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">Rank</th>
+      <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">Username</th>
+      <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">Monkcoins</th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+    <% @leaderboard.each_with_index do |leader, index| %>
+      <tr class="hover:bg-gray-50 dark:hover:bg-gray-800">
+        <td class="px-4 py-2 text-sm"><%= index + 1 %></td>
+        <td class="px-4 py-2 text-sm text-blue-600 dark:text-blue-400 font-medium"><%= leader["username"] %></td>
+        <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200"><%= leader["monkcoins"] %></td>
       </tr>
-    </thead>
-    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-      <% @leaderboard.each_with_index do |leader,index| %>
-        
-                   
-
-        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800">
-
-          <td class="px-4 py-2 text-sm text-blue-600 dark:text-blue-400 font-medium"><%= leader["username"] %></td>
-                   
-          <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200"> <%= leader["github_path"]
-      .split('/')
-      .select { |part| part.present? }
-      .last(3)
-      .map { |part| part.sub(/^\d+_/, '').sub('.md', '').tr('_', ' ') }
-      .join(' > ') %>
-</td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-</div>
+    <% end %>
+  </tbody>
+</table>

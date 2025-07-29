@@ -43,7 +43,7 @@ class ApplicationController < ActionController::Base
     added_attrs = %i[
       username email password password_confirmation
       mobile_number college degree graduation_year
-      city state country operating_system resume
+      city state country operating_system resume refer_by
     ]
 
     devise_parameter_sanitizer.permit(:sign_up, keys: added_attrs)
@@ -53,7 +53,7 @@ class ApplicationController < ActionController::Base
         :email, :username, :current_password, :password, :password_confirmation,
         :mobile_number, :college, :degree, :graduation_year,
         :city, :state, :country, :operating_system, :resume,
-        :learning_goal
+        :learning_goal, :refer_by
       )
     end
   end

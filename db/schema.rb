@@ -389,6 +389,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_07_09_122603) do
     t.string "country"
     t.string "operating_system"
     t.string "resume"
+    t.string "refer_by"
+    t.integer "monkcoins", default: 0, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["search_tsvector"], name: "index_users_on_search_tsvector", using: :gin

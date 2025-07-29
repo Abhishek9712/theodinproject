@@ -1,5 +1,6 @@
 # rubocop:disable Lint/MissingCopEnableDirective, Metrics/BlockLength
 Rails.application.routes.draw do
+  get 'leaderboard/index'
   match '/404' => 'errors#not_found', via: :all
   match '422' => 'errors#unprocessable_entity', via: :all
   match '500' => 'errors#internal_server_error', via: :all
@@ -107,4 +108,5 @@ Rails.application.routes.draw do
   resources :interview_surveys, only: %i[new create]
 
   draw(:admin)
+
 end

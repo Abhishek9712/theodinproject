@@ -29,32 +29,13 @@ module Admin
       redirect_to admin_learners_path, notice: 'Learner deleted'
     end
 
-  def leaderboard
-        sql = <<-SQL
-      SELECT ps.user_id, u.username,  ps.max_lesson_id, l.github_path
-      FROM (
-        SELECT user_id, MAX(lesson_id) AS max_lesson_id
-        FROM project_submissions
-        WHERE is_approved = true
-        GROUP BY user_id, is_approved
-      ) ps
-      JOIN users u ON ps.user_id = u.id
-      JOIN lessons l ON ps.max_lesson_id = l.id
-      ORDER BY ps.max_lesson_id DESC;
-    SQL
-
-    @leaderboard = ActiveRecord::Base.connection.exec_query(sql).to_a
-
-
-
-      
-  end
-
-
-
-
-
-  
+    def leaderboard
+      @leaderboard = User
+        .where('monkcoins > 0')
+        .order(monkcoins: :desc)
+        .select(:id, :username, :monkcoins)
+        .to_a
+    end
 
     private
 
