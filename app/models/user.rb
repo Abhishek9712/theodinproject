@@ -2,6 +2,12 @@ class User < ApplicationRecord
   include PgSearch::Model
 
   before_create :enroll_in_foundations
+    
+  after_create :send_welcome_email
+
+    def send_welcome_email
+      UserMailer.welcome_email(self).deliver_now
+    end
 
   devise :database_authenticatable, :registerable, :recoverable,
          :rememberable, :trackable, :validatable,

@@ -1,0 +1,25 @@
+<%= form_with url: admin_send_custom_email_path, method: :post do |f| %>
+  <div>
+    <%= label_tag :subject %>
+    <%= text_field_tag :subject %>
+  </div>
+
+  <div>
+    <%= label_tag :message %>
+    <%= text_area_tag :message %>
+  </div>
+
+  <div>
+    <%= check_box_tag :send_to_all, "1" %>
+    <%= label_tag :send_to_all, "Send to all users" %>
+  </div>
+
+  <% @users.each do |user| %>
+    <div>
+      <%= check_box_tag "user_ids[]", user.id %>
+      <%= label_tag "user_ids_#{user.id}", user.email %>
+    </div>
+  <% end %>
+
+  <%= submit_tag "Send Email" %>
+<% end %>
