@@ -17,6 +17,8 @@
             <%= render Nav::ItemComponent.new(path: dashboard_path, text: 'Dashboard', test_id: 'nav-dashboard') %>
             <%= render Nav::ItemComponent.new(path: paths_url, text: 'All Paths', test_id: 'nav-all-paths') %>
             <%= render Nav::ItemComponent.new(path: DATAMONK_CHAT_URL, text: 'Community', test_id: 'nav-community') %>
+            <%= render Nav::ItemComponent.new(path: '#', text: "Monkcoins: #{current_user.monkcoins}", test_id: 'nav-monkcoins') %>
+
           </div>
 
           <%= link_to notifications_path, class: 'ml-3 bg-white dark:bg-gray-900 p-1 rounded-full text-gray-400 dark:text-gray-300 relative hover:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-gold-500', data: { test_id: 'navbar-notification-icon' } do %>

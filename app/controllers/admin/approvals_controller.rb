@@ -35,11 +35,11 @@ module Admin
 
       if status
         user = @project_submission.user
-        user.increment!(:monkcoins)
+        user.increment!(:monkcoins, 10)
 
-        if @project_submission.lesson_id == 2 && user.refer_by.present?
-          referring_user = User.find_by(username: user.refer_by)
-          referring_user.increment!(:monkcoins) if referring_user
+        if @project_submission.lesson_id == 2 && user.referrer_email.present?
+          referring_user = User.find_by(email: user.referrer_email)
+          referring_user.increment!(:monkcoins, 50) if referring_user
         end
       end
 
