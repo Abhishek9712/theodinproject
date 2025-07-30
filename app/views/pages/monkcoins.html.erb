@@ -1,12 +1,27 @@
-<div style="min-height: 60vh">
-  <h1 class=" mt-8 text-2xl font-bold mb-4 text-center">How to Earn Monkcoins 🪙</h1>
+<div style="height: 60vh;" >
+  <div class="sm:flex sm:items-center">
+  <div class="sm:flex-auto">
+    <h1 class="mt-8 text-xl font-semibold leading-6 text-gray-800 dark:text-gray-300 text-center">How to Earn Monkcoins 🪙</h1>
+  </div>
+</div>
 
-<ul class="list-disc pl-5 space-y-2 text-gray-700 text-center">
-  <li>You earn <strong>10 Monkcoins</strong> for every approved project submission.</li>
-  <li>You earn <strong>50 Monkcoins</strong> when someone signs up using your referral email and completes their first project.</li>
-  <li>More ways to earn coming soon — stay tuned!</li>
-</ul>
+<div class="p-8">
+  <ul role="list" class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 text-center">
+    <li class="overflow-hidden rounded-lg bg-white dark:bg-gray-800 px-4 py-5 border border-gray-200 dark:border-gray-700 sm:p-6">
+      <dt class="text-sm font-medium text-gray-500 dark:text-gray-300">Project Submissions</dt>
+      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-800 dark:text-gray-200">10 🪙</dd>
+      <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Per approved project submission</p>
+    </li>
 
-<p class="mt-8 text-sm text-gold-500 text-center">You currently have <strong><%= current_user.monkcoins %></strong> Monkcoins.</p>
+    <li class="overflow-hidden rounded-lg bg-white dark:bg-gray-800 px-4 py-5 border border-gray-200 dark:border-gray-700 sm:p-6">
+      <dt class="text-sm font-medium text-gray-500 dark:text-gray-300">Referrals</dt>
+      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-800 dark:text-gray-200">50 🪙</dd>
+      <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">When referral completes first project</p>
+    </li>
+  </ul>
 
+  <div class="mt-16 text-center">
+    <p class=" mb-8 text-xl text-gray-500 dark:text-gray-400">You currently have <strong><%= current_user.monkcoins %></strong> Monkcoins</p>
+  </div>
+ </div>
 </div>
