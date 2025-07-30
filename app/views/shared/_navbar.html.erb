@@ -18,7 +18,7 @@
             <%= render Nav::ItemComponent.new(path: paths_url, text: 'All Paths', test_id: 'nav-all-paths') %>
             <%= render Nav::ItemComponent.new(path: DATAMONK_CHAT_URL, text: 'Community', test_id: 'nav-community') %>
             <div style="text-decoration: none;" >
-            <%= render Nav::ItemComponent.new(path: '#', text: "Monkcoins: #{current_user.monkcoins}", test_id: 'nav-monkcoins') %>
+            <%= render Nav::ItemComponent.new(path: monkcoins_path, text: "Monkcoins: #{current_user.monkcoins}", test_id: 'nav-monkcoins') %>
             </div>
 
           </div>

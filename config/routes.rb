@@ -106,6 +106,9 @@ Rails.application.routes.draw do
   resource :themes, only: :update
   resources :interview_surveys, only: %i[new create]
 
+  get '/monkcoins', to: 'pages#monkcoins', as: :monkcoins
+
+
   draw(:admin)
 
 end
