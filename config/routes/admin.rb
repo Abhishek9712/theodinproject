@@ -16,7 +16,9 @@ namespace :admin do # rubocop:disable Metrics/BlockLength
     mount Sidekiq::Web => '/sidekiq'
     mount Flipper::UI.app(Flipper) => '/feature_flags', as: :feature_flags
   end
-
+  get  'emails/new', to: 'emails#new', as: :new_email
+  post 'emails/send_custom', to: 'emails#send_custom', as: :send_custom_email
+  
   resources :flags, only: %i[index show update]
   resources :learners, only: %i[index show destroy] do
     collection do

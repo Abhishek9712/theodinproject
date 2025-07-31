@@ -1,13 +1,33 @@
 class UserMailer < ApplicationMailer
-  default from: 'DataMonk <rgupta.datamonk@gmail.com>'
+  default from: 'Datamonk Team <no-reply@learn.datamonk.dev>'
 
-  def send_welcome_email_to(user)
+  def welcome_email(user)
+    send_email(user, 'Welcome to Our Platform!')
+  end
+
+  def reset_password_email(user)
+    send_email(user, 'Reset Your Password')
+  end
+
+  def approval_email(user, submission)
+    @submission = submission
+    send_email(user, 'Your Submission Has Been Approved')
+  end
+
+  def rejection_email(user, submission)
+    @submission = submission
+    send_email(user, 'Your Submission Was Rejected')
+  end
+
+  def custom_email(user, subject, message)
+    @message = message
+    send_email(user, subject)
+  end
+
+
+  private
+  def send_email(user, subject)
     @user = user
-
-    mail(
-      subject: 'Getting started with DataMonk learning program',
-      to: user.email,
-      template_name: 'welcome_email',
-    )
+    mail(to: @user.email, subject: subject)
   end
 end

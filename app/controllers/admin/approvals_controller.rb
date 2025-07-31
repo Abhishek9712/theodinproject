@@ -9,6 +9,7 @@ module Admin
     end
 
     def approve
+      
       update_submission(true, 'Submission approved!')
     end
 
@@ -32,6 +33,14 @@ module Admin
 
     def update_submission(status, message)
       @project_submission.update(is_approved: status)
+      
+      if status
+        UserMailer.approval_email(@project_submission.user, @project_submission).deliver_now
+
+      else
+        UserMailer.rejection_email(@project_submission.user, @project_submission).deliver_now
+
+      end
       redirect_to admin_approvals_path, notice: message
     end
   end

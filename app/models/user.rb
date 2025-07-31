@@ -13,6 +13,9 @@ class User < ApplicationRecord
   end
 
   before_create :enroll_in_foundations
+    
+  
+
 
   devise :database_authenticatable, :registerable, :recoverable,
          :rememberable, :trackable, :validatable,
