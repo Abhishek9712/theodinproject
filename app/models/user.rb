@@ -5,9 +5,6 @@ class User < ApplicationRecord
     
   
 
-    # def send_welcome_email
-    #   UserMailer.welcome_email(self).deliver_now
-    # end
 
   devise :database_authenticatable, :registerable, :recoverable,
          :rememberable, :trackable, :validatable,

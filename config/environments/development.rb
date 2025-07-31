@@ -50,16 +50,7 @@ Rails.application.configure do
     port: ENV.fetch('HOST_PORT', 3000)
   }
      
-  #  config.action_mailer.smtp_settings = {
-  #   address: "email-smtp.us-east-1.amazonaws.com",
-  #   port: 587,
-  #   user_name: "AKIA6ODU635PRZ2CPC47",
-  #   password: "BMV+3jjJCF0+/TS5A9WqiuNIKi3qfdK84fu+wbHfRcRG",
-  #   authentication: "login",
-  #   domain: "learn.daamonk.dev",
-  #   enable_starttls_auto: true
-  # }
-
+  
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
