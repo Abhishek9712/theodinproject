@@ -135,6 +135,7 @@ GEM
       addressable
     cssbundling-rails (1.4.1)
       railties (>= 6.0.0)
+    csv (3.3.5)
     cuprite (0.15.1)
       capybara (~> 3.0)
       ferrum (~> 0.15.0)
@@ -620,6 +621,7 @@ DEPENDENCIES
   classy-yaml (~> 1.2)
   country_state_select (~> 3.0, >= 3.0.1)
   cssbundling-rails (~> 1.4)
+  csv
   cuprite (~> 0.15)
   debug (~> 1.10)
   devise (~> 4.9)

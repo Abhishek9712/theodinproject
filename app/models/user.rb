@@ -1,5 +1,16 @@
+require 'csv'
 class User < ApplicationRecord
   include PgSearch::Model
+  
+  def self.to_csv
+      attributes=%w[username email mobile_number college degree graduation_year city state country operating_system ]
+      CSV.generate(headers: true) do |csv|
+        csv << attributes
+        all.each do |user|
+          csv << attributes.map{ |attr| user.send(attr) }
+        end
+      end
+  end
 
   before_create :enroll_in_foundations
     
