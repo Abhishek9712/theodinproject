@@ -10,6 +10,14 @@ module Admin
               end
 
       @pagy, @learners = pagy(users, items: 20)
+      respond_to do |format|
+        format.html
+        format.csv do
+          headers['Content-Disposition'] = "attachment; filename=\"learners-#{Date.today}.csv\""
+          headers['Content-Type'] ||= 'text/csv'
+          render plain: User.to_csv
+        end
+      end
     end
 
     def show
