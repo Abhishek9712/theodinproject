@@ -24,12 +24,7 @@ class UserMailer < ApplicationMailer
     @message = message
     mail(to: @user.email, subject: subject)
   end
-  def custom_email(user, subject, message)
-    @user = user
-    @message = message
-    mail(to: @user.email, subject: subject)
-  end
-
+  
 
 
 end

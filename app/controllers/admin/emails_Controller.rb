@@ -7,7 +7,7 @@ module Admin
     def send_custom
       subject = params[:subject]
       message = params[:message]
-      user_ids = params[:user_ids] || []
+      user_ids = params[:user_ids] 
 
       if params[:send_to_all] == "1"
         User.find_each do |user|
