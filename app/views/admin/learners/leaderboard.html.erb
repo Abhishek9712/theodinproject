@@ -18,23 +18,27 @@
               <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold sm:pl-0">Rank</th>
               <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Username</th>
               <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Monkcoins</th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Github Path</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
-            <% @monkcoins.each_with_index do |leader, index| %>
-              <tr>
-                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 dark:text-gray-300 sm:pl-0">
-                  <%= index + 1 %>
-                </td>
-                <td class="whitespace-nowrap px-3 py-4 text-sm text-blue-600 dark:text-blue-400 font-medium">
-                  <%= leader["username"] %>
-                </td>
-                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
-                  <%= leader["monkcoins"] %>
-                </td>
-              </tr>
-            <% end %>
-          </tbody>
+          <% @monkcoins.each_with_index do |leader, index| %>
+            <tr>
+              <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 dark:text-gray-300 sm:pl-0">
+                <%= index + 1 %>
+              </td>
+              <td class="whitespace-nowrap px-3 py-4 text-sm text-blue-600 dark:text-blue-400 font-medium">
+                <%= leader.username %>
+              </td>
+              <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
+                <%= leader.monkcoins %>
+              </td>
+              <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
+                <%= leader.github_path %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
         </table>
       </div>
     </div>

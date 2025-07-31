@@ -38,29 +38,31 @@ module Admin
     end
 
     def leaderboard
+
+      max_lessons_subquery = ProjectSubmission
+        .where(is_approved: true)
+        .group(:user_id)
+        .select('user_id, MAX(lesson_id) as max_lesson_id')
+
       @monkcoins = User
-        .where('monkcoins > 0')
-        .order(monkcoins: :desc)
-        .select(:id, :username, :monkcoins)
-        .to_a
+        .joins("JOIN (#{max_lessons_subquery.to_sql}) ps ON users.id = ps.user_id")
+        .joins("JOIN lessons ON lessons.id = ps.max_lesson_id")
+        .select('users.username', 'users.monkcoins', 'lessons.github_path')
+        .order('ps.max_lesson_id DESC')
 
     end
 
-    def projectleaderboard
-      sql = <<-SQL
-      SELECT ps.user_id, u.username,  ps.max_lesson_id, l.github_path
-      FROM (
-        SELECT user_id, MAX(lesson_id) AS max_lesson_id
-        FROM project_submissions
-        WHERE is_approved = true
-        GROUP BY user_id, is_approved
-      ) ps
-      JOIN users u ON ps.user_id = u.id
-      JOIN lessons l ON ps.max_lesson_id = l.id
-      ORDER BY ps.max_lesson_id DESC;
-    SQL
+   def project_leaderboard
+      max_lessons_subquery = ProjectSubmission
+        .where(is_approved: true)
+        .group(:user_id)
+        .select('user_id, MAX(lesson_id) as max_lesson_id')
 
-    @leaderboard = ActiveRecord::Base.connection.exec_query(sql).to_a
+      @leaderboard = User
+        .joins("JOIN (#{max_lessons_subquery.to_sql}) ps ON users.id = ps.user_id")
+        .joins("JOIN lessons ON lessons.id = ps.max_lesson_id")
+        .select('users.id', 'users.username', 'ps.max_lesson_id', 'lessons.github_path')
+        .order('ps.max_lesson_id DESC')
     end
 
 

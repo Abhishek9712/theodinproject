@@ -1,7 +1,7 @@
 require 'csv'
 class User < ApplicationRecord
   include PgSearch::Model
-  
+
   def self.to_csv
       attributes=%w[username email mobile_number college degree graduation_year city state country operating_system ]
       CSV.generate(headers: true) do |csv|
@@ -120,6 +120,7 @@ class User < ApplicationRecord
   def password_required?
     new_record? || password.present?
   end
+
 
   private
 

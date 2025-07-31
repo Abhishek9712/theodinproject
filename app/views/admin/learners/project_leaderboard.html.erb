@@ -22,34 +22,27 @@
                 </th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
-              <% @leaderboard.each_with_index do |leader, index| %>
-                <tr id="leaderboard_<%= index %>">
-                  <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 dark:text-gray-300 sm:pl-0">
-                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-sm font-semibold">
-                      <%= index + 1 %>
-                    </span>
-                  </td>
-
-                  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
-                    <span class="font-medium text-blue-600 dark:text-blue-400">
-                      <%= leader["username"] %>
-                    </span>
-                  </td>
-
-                  <td class="px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
-                    <span class="break-words">
-                      <%= leader["github_path"]
-                            .split('/')
-                            .select { |part| part.present? }
-                            .last(3)
-                            .map { |part| part.sub(/^\d+_/, '').sub('.md', '').tr('_', ' ') }
-                            .join(' > ') %>
-                    </span>
-                  </td>
-                </tr>
-              <% end %>
-            </tbody>
+              <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+                <% @leaderboard.each_with_index do |leader, index| %>
+                  <tr id="leaderboard_<%= index %>">
+                    <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 dark:text-gray-300 sm:pl-0">
+                      <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-sm font-semibold">
+                        <%= index + 1 %>
+                      </span>
+                    </td>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
+                      <span class="font-medium text-blue-600 dark:text-blue-400">
+                        <%= leader.username %>
+                      </span>
+                    </td>
+                    <td class="px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
+                      <span class="break-words">
+                        <%= leader.github_path %>
+                      </span>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
           </table>
         </div>
       </div>

@@ -21,7 +21,7 @@ namespace :admin do # rubocop:disable Metrics/BlockLength
   resources :learners, only: %i[index show destroy] do
     collection do
       get :leaderboard
-      get :projectleaderboard
+      get :project_leaderboard
     end
   end
   resources :announcements
