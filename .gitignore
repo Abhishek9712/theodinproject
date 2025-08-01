@@ -70,4 +70,4 @@
 .tool-versions
  
 # credentials file
-.enc
+*.enc
