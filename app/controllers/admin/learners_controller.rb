@@ -39,30 +39,34 @@ module Admin
 
     def leaderboard
 
-      max_lessons_subquery = ProjectSubmission
-        .where(is_approved: true)
-        .group(:user_id)
-        .select('user_id, MAX(lesson_id) as max_lesson_id')
+      sql = <<-SQL
+        select distinct u.username, u.monkcoins, l.github_path
+        from users u left join (select distinct on (p.user_id) p.user_id, l.github_path
+        from project_submissions p join lessons l on l.id = p.lesson_id
+        where p.is_approved = true
+        order by p.user_id, p.created_at desc) l
+        on u.id = l.user_id
+        where u.monkcoins > 0
+        order by u.monkcoins desc;
+      SQL
 
-      @monkcoins = User
-        .joins("JOIN (#{max_lessons_subquery.to_sql}) ps ON users.id = ps.user_id")
-        .joins("JOIN lessons ON lessons.id = ps.max_lesson_id")
-        .select('users.username', 'users.monkcoins', 'lessons.github_path')
-        .order('ps.max_lesson_id DESC')
+      raw_results = ActiveRecord::Base.connection.exec_query(sql)
+      @monkcoins = raw_results.map { |row| OpenStruct.new(row) }
 
     end
 
-   def project_leaderboard
-      max_lessons_subquery = ProjectSubmission
-        .where(is_approved: true)
-        .group(:user_id)
-        .select('user_id, MAX(lesson_id) as max_lesson_id')
+    def project_leaderboard
 
-      @leaderboard = User
-        .joins("JOIN (#{max_lessons_subquery.to_sql}) ps ON users.id = ps.user_id")
-        .joins("JOIN lessons ON lessons.id = ps.max_lesson_id")
-        .select('users.id', 'users.username', 'ps.max_lesson_id', 'lessons.github_path')
-        .order('ps.max_lesson_id DESC')
+      sql = <<-SQL
+        select distinct on (p.user_id) u.username, l.github_path
+        from project_submissions p join lessons l on p.lesson_id = l.id
+        join users u on u.id = p.user_id
+        where p.is_approved = TRUE
+        order by p.user_id, p.created_at desc;
+      SQL
+
+        raw_results = ActiveRecord::Base.connection.exec_query(sql)
+        @leaderboard = raw_results.map { |row| OpenStruct.new(row) }
     end
 
 
