@@ -68,3 +68,6 @@
 
 # Ruby tool versions
 .tool-versions
+ 
+# credentials file
+*.enc
