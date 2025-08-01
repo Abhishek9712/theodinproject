@@ -108,7 +108,6 @@ Rails.application.routes.draw do
 
   get '/monkcoins', to: 'monkcoins#monkcoins', as: :monkcoins
 
-
   draw(:admin)
 
 end

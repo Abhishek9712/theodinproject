@@ -74,9 +74,10 @@ Rails.application.configure do
   # config.active_job.queue_adapter     = :resque
   # config.active_job.queue_name_prefix = "theodinproject_production"
 
-  config.action_mailer.perform_caching = false
-  config.action_mailer.default_url_options = { host: 'www.theodinproject.com', protocol: 'https' }
-  config.action_mailer.asset_host = 'https://www.theodinproject.com'
+  config.action_mailer.perform_caching = true
+  config.action_mailer.default_url_options = { host: 'learn.datamonk.dev', protocol: 'https' }
+  config.action_mailer.asset_host = 'https://learn.datamonk.dev'
+  config.action_mailer.delivery_method = :smtp
 
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.

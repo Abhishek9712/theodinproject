@@ -3,7 +3,8 @@ class Users::RegistrationsController < Devise::RegistrationsController
     super
 
     if resource.persisted? && ENV['STAGING'].nil?
-      UserMailer.send_welcome_email_to(resource).deliver_later
+     UserMailer.welcome_email(resource).deliver_now
+
     end
   end
 

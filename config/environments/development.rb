@@ -39,7 +39,7 @@ Rails.application.configure do
   # Don't care if the mailer can't send.
   config.action_mailer.raise_delivery_errors = false
   config.action_mailer.perform_caching = false
-  config.action_mailer.delivery_method = :letter_opener
+  config.action_mailer.delivery_method = :smtp
   config.action_mailer.asset_host = 'http://localhost:3000'
   config.action_mailer.default_url_options = {
     host: ENV.fetch('HOST', 'localhost'),
@@ -49,6 +49,8 @@ Rails.application.configure do
     host: ENV.fetch('HOST', 'localhost'),
     port: ENV.fetch('HOST_PORT', 3000)
   }
+     
+  
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
@@ -67,6 +69,7 @@ Rails.application.configure do
 
   # Highlight code that enqueued background job in logs.
   config.active_job.verbose_enqueue_logs = true
+  
 
   config.active_record.encryption = {
     primary_key: 'C697JaYLcwzaSkxtmnedQad2Tl369h4P',
@@ -95,4 +98,5 @@ Rails.application.configure do
   # Settings for view component previews https://viewcomponent.org/guide/previews.html
   config.view_component.preview_paths << Rails.root.join('spec/components/previews')
   config.view_component.default_preview_layout = 'component_preview'
+  
 end

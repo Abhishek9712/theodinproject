@@ -1,0 +1,44 @@
+<div class="max-w-6xl w-full mx-auto">
+  <div class="sm:flex sm:items-center max-w-6xl">
+    <div class="flex space-x-6 border-b border-gray-200 dark:border-gray-700 mb-4">
+      <%= render 'learners' %>
+      <%= render 'leaderboard' %>
+      <%= render 'proj_submission_leaderb' %>
+      <%= render 'referrals' %>
+
+    </div>
+  </div>
+
+
+
+  <div class="mt-8 flow-root">
+    <div class="-mx-4 -my-2 overflow-x-auto sm:-mx-6 max-w-6xl px-6">
+      <div class="inline-block min-w-full py-2 align-middle">
+        <table class="min-w-full divide-y divide-gray-300 dark:divide-gray-700">
+          <thead>
+            <tr class="text-gray-800 dark:text-gray-300">
+              <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold sm:pl-0">Rank</th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Username</th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">No. of Referrals</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+          <% @referrals.each_with_index do |refer, index| %>
+            <tr>
+              <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 dark:text-gray-300 sm:pl-0">
+                <%= index + 1 %>
+              </td>
+              <td class="whitespace-nowrap px-3 py-4 text-sm text-blue-600 dark:text-blue-400 font-medium">
+                <%= refer.username %>
+              </td>
+              <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
+                <%= refer.total_referrals %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

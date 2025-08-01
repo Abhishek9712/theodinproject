@@ -69,6 +69,19 @@ module Admin
         @leaderboard = raw_results.map { |row| OpenStruct.new(row) }
     end
 
+    def referrals
+      sql = <<-SQL
+        select referrers.username, referrers.email, count(*) as total_referrals
+        from users referred
+        join users referrers
+        on referred.referrer_email = referrers.email
+        group by referrers.username, referrers.email
+        order by total_referrals desc;
+      SQL
+
+       raw_results = ActiveRecord::Base.connection.exec_query(sql)
+       @referrals = raw_results.map { |row| OpenStruct.new(row) }
+    end
 
     private
 

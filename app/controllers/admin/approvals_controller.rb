@@ -9,6 +9,7 @@ module Admin
     end
 
     def approve
+
       update_submission(true, 'Submission approved!')
     end
 
@@ -41,6 +42,11 @@ module Admin
           referring_user = User.find_by(email: user.referrer_email)
           referring_user.increment!(:monkcoins, 50) if referring_user
         end
+
+        UserMailer.approval_email(@project_submission.user, @project_submission).deliver_now
+
+      else
+        UserMailer.rejection_email(@project_submission.user, @project_submission).deliver_now
       end
 
       redirect_to admin_approvals_path, notice: message
