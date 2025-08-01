@@ -27,12 +27,12 @@ production:
   adapter: postgresql
   encoding: unicode
   database: datamonk_production
-  host: localhost 
+  host: <%= ENV['POSTGRES_HOST'] %>
   port: 5432
   timeout: 5000
   pool: 5
-  username:
-  password:
+  username: <%= ENV['POSTGRES_USERNAME'] %>
+  password: <%= ENV['POSTGRES_PASSWORD'] %>
 
 cucumber:
   <<: *test
