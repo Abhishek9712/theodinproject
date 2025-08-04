@@ -15,7 +15,19 @@ module Users
     private
 
     def user_params
-      params.require(:user).permit(:email, :username, :learning_goal)
+      params.require(:user).permit(
+      :username,
+      :email,
+      :mobile_number,
+      :college,
+      :degree,
+      :graduation_year,
+      :city,
+      :state,
+      :country,
+      :operating_system,
+      :resume,
+      )
     end
   end
 end
