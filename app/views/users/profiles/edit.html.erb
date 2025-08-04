@@ -15,14 +15,14 @@
 
     <div class="space-y-6 sm:px-6 lg:px-0 lg:col-span-9">
 
-      <%= form_with model: current_user, url: users_profile_path, builder: TailwindFormBuilder do |form| %>
+      <%= form_with model: current_user, url: users_profile_path, builder: TailwindFormBuilder , html: { multipart: true } do |form| %>
         <%= render CardComponent.new do |card| %>
           <% card.with_header do %>
               <h3 class="text-xl leading-6 font-medium text-gray-900 dark:text-gray-200">Profile</h3>
               <p class="text-sm mt-2 text-gray-500 dark:text-gray-400">Profile information will be displayed on your dashboard.</p>
           <% end %>
           <% card.with_body do %>
-            <div class="grid grid-cols-6 gap-6">
+            <div class="flex flex-col gap-6">
 
               <div class="col-span-6 sm:col-span-3">
                 <%= form.label :username %>
@@ -33,7 +33,86 @@
                 <%= form.label :email %>
                 <%= form.email_field :email, class: 'dark-form-input', data: { test_id: 'email-field' } %>
               </div>
+                           <div>
+              <%= form.label :mobile_number %>
+              <%= form.telephone_field :mobile_number, placeholder: 'Enter 10 digit number', class: 'w-full rounded-md border border-gray-300 bg-white text-gray-900 placeholder-gray-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 dark:border-gray-600' %>
+              <% if form.object.errors[:mobile_number].any? %>
+                <p class="mt-1 text-sm text-red-600 dark:text-red-400">
+                  <%= form.object.errors[:mobile_number].first %>
+                </p>
+              <% end %>
+            </div>
 
+            <div>
+              <%= form.label :college %>
+              <%= form.text_field :college, class: 'w-full rounded-md border border-gray-300 bg-white text-gray-900 placeholder-gray-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 dark:border-gray-600' %>
+            </div>
+
+            <div>
+              <%= form.label :degree %>
+              <%= form.text_field :degree,  placeholder: "e.g., B.Tech, M.S.", class: 'w-full rounded-md border border-gray-300 bg-white text-gray-900 placeholder-gray-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 dark:border-gray-600'%>
+            </div>
+
+            <div>
+              <%= form.label :graduation_year %>
+              <%= form.number_field :graduation_year, class: 'w-full rounded-md border border-gray-300 bg-white text-gray-900 placeholder-gray-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 dark:border-gray-600', required: true, min: 1950, max: 2050 %>
+              <% if form.object.errors[:graduation_year].any? %>
+                <p class="mt-1 text-sm text-red-600 dark:text-red-400">
+                  <%= form.object.errors[:graduation_year].first %>
+                </p>
+              <% end %>
+            </div>
+
+
+            <div>
+              <%= form.label :city %>
+              <%= form.text_field :city, class: 'w-full rounded-md border border-gray-300 bg-white text-gray-900 placeholder-gray-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 dark:border-gray-600' %>
+            </div>
+
+            <div>
+              <%= form.label :state %>
+              <%= form.text_field :state,class: 'w-full rounded-md border border-gray-300 bg-white text-gray-900 placeholder-gray-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 dark:border-gray-600' %>
+            </div>
+
+            <div>
+              <%= form.label :country %>
+              <%= form.text_field :country, class: 'w-full rounded-md border border-gray-300 bg-white text-gray-900 placeholder-gray-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 dark:border-gray-600'%>
+            </div>
+
+            <div>
+             <%= form.label :operating_system %>
+             <%= form.select :operating_system,
+                 ['Windows', 'macOS', 'Linux'],
+                 { prompt: 'Select your OS' },
+                 class: 'dark-form-input w-full' %>
+                 <% if form.object.errors[:operating_system].any? %>
+                <p class="mt-1 text-sm text-red-600 dark:text-red-400">
+                  <%= form.object.errors[:operating_system].first %>
+                </p>
+              <% end %>
+            </div>
+
+
+            <div class="mt-4">
+              <%= form.label :resume, class: "block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2" do %>
+                <span class="inline-flex items-center space-x-2">
+                  <%= inline_svg_tag 'icons/uploadimg.svg', class: 'h-5 w-5 text-gray-500' %>
+                  <span>Upload Resume</span>
+                </span>
+              <% end %>
+
+              <%= form.file_field :resume,
+                    accept: '.pdf,.doc,.docx',
+                    class: "block w-full text-sm text-gray-700 dark:text-gray-200 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 dark:file:bg-gray-700 dark:file:text-gray-100 dark:hover:file:bg-gray-600" %>
+                    <% if form.object.errors[:resume].any? %>
+                <p class="mt-1 text-sm text-red-600 dark:text-red-400">
+                  <%= form.object.errors[:resume].first %>
+                </p>
+              <% end %>
+            </div>
+
+               
+                         
 
             </div>
           <% end %>

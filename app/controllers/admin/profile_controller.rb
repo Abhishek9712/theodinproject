@@ -18,7 +18,7 @@ module Admin
     private
 
     def profile_params
-      params.require(:profile).permit(:email, :name)
+      params.require(:admin_user).permit(:email,:name,:mobile_number,:college,:degree,:graduation_year,:city,:state,:country,:operating_system,:resume)
     end
   end
 end
