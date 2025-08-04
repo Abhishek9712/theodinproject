@@ -16,6 +16,11 @@ module Lessons
       if lesson_completion
         @lesson.complete!
 
+      if !current_user.profile_completed?
+        flash[:alert] = "You're making great progress! Please complete your profile to unlock the full experience."
+      end
+
+
         respond_to do |format|
           format.html { redirect_to @lesson }
           format.turbo_stream

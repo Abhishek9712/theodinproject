@@ -97,6 +97,19 @@ class User < ApplicationRecord
   def inactive_message
     banned? ? :banned : super
   end
+  
+  def profile_completed?
+    mobile_number.present? &&
+      college.present? &&
+      degree.present? &&
+      graduation_year.present? &&
+      city.present? &&
+      state.present? &&
+      country.present? &&
+      operating_system.present? &&
+      resume.attached?
+  end
+
 
   def dismissed_flags
     flags.where(action_taken: :dismiss)
