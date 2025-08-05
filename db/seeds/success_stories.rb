@@ -21,6 +21,13 @@ Yeah, I genuinely think I can get better with this whole development thing with 
     story_content: "<p> Today's session was great. I understood the importance of Docker. I learnt that if you want to work on an industry project, then the foundation must be clear.</p>",
     job_title: 'Student at PDUSU, Sikar',
     social_media_link: 'https://www.linkedin.com/in/shahidkhanofficialprofile/',
+  },
+    {
+    student_name: 'Harvijay Singh',
+    avatar_path_name: 'harvijay_singh.png',
+    story_content: "<p> This course gave me real exposure. In my internship, I realized deployment is way tougher than development. What works on localhost breaks in production — that’s what I learned.</p>",
+    job_title: 'Student at UPES, Dehradun',
+    social_media_link: 'https://www.linkedin.com/in/harvijay-singh-797415230/',
   }
 
 ]

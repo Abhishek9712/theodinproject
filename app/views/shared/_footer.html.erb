@@ -1,44 +1,67 @@
-
-
-<footer class="bg-white dark:bg-gray-900" aria-labelledby="footer-heading">
+<footer class="bg-gray-50 dark:bg-gray-900" aria-labelledby="footer-heading">
   <h2 id="footer-heading" class="sr-only">Footer</h2>
-  <div class="mx-auto max-w-7xl px-6 pb-8 pt-8 sm:pt-12 lg:px-8">
-    <div class="xl:grid xl:grid-cols-3 xl:gap-8">
+  <div class="max-w-7xl mx-auto px-6 py-12 sm:pt-16 lg:px-8">
+    <div class="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
 
-      <div class=" flex flex-col gap-y-6">
-        <div>
-          <img src="<%= asset_path('icons/datamonk.svg') %>" alt="Datamonk Logo" class="h-12 w-auto" />
-        </div>
-        <p class="text-sm leading-6 text-gray-600 dark:text-gray-300">
-          High quality coding education maintained by industry professionals at datamonk.
+      <!-- Brand & Mission -->
+      <div class="flex flex-col gap-y-6">
+        <%= image_tag 'icons/datamonk.svg', alt: 'Datamonk Logo', class: 'h-12 w-auto' %>
+        <p class="text-sm text-gray-600 dark:text-gray-300">
+          High-quality coding education maintained by industry professionals.
         </p>
-
       </div>
 
-      <div class="mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
-        <div class="md:grid md:grid-cols-2 md:gap-8">
-          <div>
-            <h3 class="text-sm font-semibold leading-6 text-gray-900 dark:text-white">About us</h3>
-            <ul role="list" class="mt-4 space-y-3">
-              <li><%= link_to 'About', about_path, class: 'text-sm leading-6 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white' %></li>
-              <li><%= link_to 'Success Stories', success_stories_path, class: 'text-sm leading-6 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white' %></li>
-            </ul>
-          </div>
-
-          <div class="mt-10 md:mt-0">
-            <h3 class="text-sm font-semibold leading-6 text-gray-900 dark:text-white">Support</h3>
-            <ul role="list" class="mt-4 space-y-3">
-              <li><%= link_to 'Contact us', about_path(anchor: 'contact-us'), class: 'text-sm leading-6 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white' %></li>
-
-            </ul>
-          </div>
-        </div>
-
-        </div>
+      <!-- About -->
+      <div>
+        <h3 class="text-sm font-semibold text-gray-900 dark:text-white tracking-wide uppercase">About</h3>
+        <ul role="list" class="mt-4 space-y-3">
+          <li>
+            <%= link_to 'About Us', about_path, class: 'text-sm text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-white transition' %>
+          </li>
+          <li>
+            <%= link_to 'Success Stories', success_stories_path, class: 'text-sm text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-white transition' %>
+          </li>
+        </ul>
       </div>
+
+      <!-- Support -->
+      <div>
+        <h3 class="text-sm font-semibold text-gray-900 dark:text-white tracking-wide uppercase">Support</h3>
+        <ul role="list" class="mt-4 space-y-3">
+          <li>
+            <%= link_to 'Contact Us', about_path(anchor: 'contact-us'), class: 'text-sm text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-white transition' %>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Connect / Social (optional) -->
+     <div>
+  <h3 class="text-sm font-semibold text-gray-900 dark:text-white tracking-wide uppercase">Connect</h3>
+  <ul class="mt-4 flex space-x-5">
+    <li>
+      <a href="https://www.linkedin.com/company/datamonk-dev" class="text-gray-400 hover:text-blue-600 dark:hover:text-white transition">
+        <span class="sr-only">LinkedIn</span>
+        <%= image_tag 'linkedin.png', alt: 'LinkedIn', class: 'h-6 w-6 hover:scale-120 transition' %>
+      </a>
+    </li>
+    <li>
+      <a href="https://github.com/datamonk-dev" class="text-gray-400 hover:text-blue-600 dark:hover:text-white transition hover:scale-110">
+        <span class="sr-only">GitHub</span>
+        <%= image_tag 'github.png', alt: 'Github', class: 'h-6 w-6 hover:scale-120 transition' %>
+
+      </a>
+    </li>
+  </ul>
+</div>
+
+
     </div>
-    <div class="mt-16 border-t border-gray-900/10 dark:border-white/10 pt-8 sm:mt-20 lg:mt-24">
-      <p class="text-xs leading-5 text-gray-600 dark:text-gray-300">&copy; <%= Time.current.year %> Datamonk. All rights reserved.</p>
+
+    <!-- Bottom -->
+    <div class="mt-12 border-t border-gray-200 dark:border-white/10 pt-8 text-center">
+      <p class="text-xs text-gray-600 dark:text-gray-400">
+        &copy; <%= Time.current.year %> Datamonk. All rights reserved.
+      </p>
     </div>
   </div>
 </footer>

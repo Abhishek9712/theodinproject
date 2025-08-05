@@ -1,22 +1,161 @@
-<div id="home-page">
-  <div class="w-full text-center bg-white dark:bg-gray-900 text-">
-    <header class="page-container pb-4">
-      <div class="max-w-5xl mx-auto sm:pt-16">
-        <h1 class="text-4xl sm:text-6xl text-gray-700 dark:text-gray-200 font-medium mx-auto pb-6 tracking-tighter">
-          Your <span class="text-gold-600 dark:text-gold-600">Career in Software Development</span> <span class="block font-medium">Starts With Datamonk</span>
-        </h1>
-        <div class="text-gray-600 dark:text-gray-300/80 pb-8 max-w-xl mx-auto">
-          <p class="mb-4 text-xl text-gray-500 dark:text-gray-400">Our Software Development curriculum is free and supported by a passionate open source community.</p>
+<div id="home-page" class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+
+  <!-- Hero Section: Direct Message to Students -->
+  <div class="w-full min-h-screen flex items-center justify-center bg-white dark:bg-gray-900">
+    <header class="page-container pt-20 pb-36">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+
+        <!-- Left Text Section -->
+        <div class="md:w-1/2 text-center md:text-left scroll-animate slide-in-left">
+          <h1 class="text-4xl sm:text-6xl font-semibold pb-6 tracking-tight">
+            <span class="text-[#CD9443]">Let’s be real.</span>
+            <span class="block">You want a <strong>tech job</strong> — not just another course.</span>
+          </h1>
+
+          <p class="text-lg text-gray-800 dark:text-gray-300 mb-6">
+            💭 “What should I do to get placed?”<br/>
+            💭 “Will this actually work?”<br/>
+            💭 “I’ve already wasted time — I just need a win.”
+          </p>
+
+          <p class="text-lg text-gray-800 dark:text-gray-300 mb-8">
+            We’ve been there. That’s why we built Datamonk to focus on one thing: getting you hired.
+          </p>
+
+        
+          <%= link_to 'Start Your Career →', paths_url, class: 'button button--secondary text-base transition-transform duration-200 hover:scale-105' %>
+        </div>
+
+        <!-- Right Image Section -->
+        <div class="md:w-1/2 relative scroll-animate slide-in-right">
+          <div class="absolute -top-10 -left-10 w-72 h-72 bg-[#CD9443] opacity-20 rounded-full blur-3xl z-0"></div>
+          <img
+            src="https://www.svgrepo.com/show/278770/coding-browser.svg" 
+            alt="Developer Illustration"
+            class="relative z-10 w-full max-w-md mx-auto drop-shadow-xl"
+          />
         </div>
       </div>
-
-      <%= link_to 'View Full Curriculum', paths_url, class: 'button button--secondary text-base' %>
     </header>
   </div>
 
+
+
+  <!-- Real Struggles Section -->
+  <section class="py-20 bg-[#CD9443] dark:bg-gray-800 scroll-animate fade-in">
+    <div class="max-w-6xl mx-auto text-center px-4">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-10">💬 Real Struggles with Practical Skills</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:scale-105 transition-transform duration-200">
+          <p class="text-gray-800 dark:text-gray-200">“I watched 10+ tutorials but still don’t know how to build a real project on my own.”</p>
+        </div>
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:scale-105 transition-transform duration-200">
+          <p class="text-gray-800 dark:text-gray-200">“I know the syntax… but I struggle when I have to solve actual problems.”</p>
+        </div>
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:scale-105 transition-transform duration-200">
+          <p class="text-gray-800 dark:text-gray-200">“I never touched tools like GitHub, Docker, or APIs in college — I feel behind.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <!-- What You'll Get Section -->
+  <section class="bg-white dark:bg-gray-900 py-20 scroll-animate fade-in">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-12 text-gray-900 dark:text-white">✅ What You’ll Get</h2>
+      
+      <div class="grid md:grid-cols-3 gap-8 text-left">
+        <div class="bg-[#FDF6EF] dark:bg-gray-800 p-6 rounded-xl shadow-md hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-semibold text-[#CD9443] mb-2">🧠 Core Tech Stack</h3>
+          <p class="text-gray-800 dark:text-gray-300">Master Python, SQL, APIs, GitHub & Docker through hands-on learning.</p>
+        </div>
+        
+        <div class="bg-[#FDF6EF] dark:bg-gray-800 p-6 rounded-xl shadow-md hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-semibold text-[#CD9443] mb-2">🚀 Real Projects</h3>
+          <p class="text-gray-800 dark:text-gray-300">Work on real-world projects you'll actually showcase on your portfolio.</p>
+        </div>
+        
+        <div class="bg-[#FDF6EF] dark:bg-gray-800 p-6 rounded-xl shadow-md hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-semibold text-[#CD9443] mb-2">📄 Career Support</h3>
+          <p class="text-gray-800 dark:text-gray-300">Resume & LinkedIn help focused on getting real interviews — not fluff.</p>
+        </div>
+
+        <div class="bg-[#FDF6EF] dark:bg-gray-800 p-6 rounded-xl shadow-md hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-semibold text-[#CD9443] mb-2">🎤 Mock Interviews</h3>
+          <p class="text-gray-800 dark:text-gray-300">Get 1:1 mentorship & mock interviews to build confidence before the real deal.</p>
+        </div>
+
+        <div class="bg-[#FDF6EF] dark:bg-gray-800 p-6 rounded-xl shadow-md hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-semibold text-[#CD9443] mb-2">📜 Certificates & Experience</h3>
+          <p class="text-gray-800 dark:text-gray-300">Earn certificates and experience letters that matter to hiring managers.</p>
+        </div>
+
+        <div class="bg-[#FDF6EF] dark:bg-gray-800 p-6 rounded-xl shadow-md hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-semibold text-[#CD9443] mb-2">💼 Up to ₹10+ LPA</h3>
+          <p class="text-gray-800 dark:text-gray-300">Break the 3 LPA barrier — land ₹10+ LPA roles</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mentor Company Logos Section -->
+<section class="bg-gradient-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-800 py-20 scroll-animate fade-in">
+  <div class="max-w-6xl mx-auto px-4 text-center">
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-12 tracking-tight">
+      🚀 Our Mentors Come From
+    </h2>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-10 items-center justify-center">
+      <% ["tcs.png", "exl.png", "google.png", "par.png", "adobe.png"].each do |logo| %>
+        <%= image_tag logo, alt: "", class: "h-12 mx-auto grayscale hover:grayscale-0 hover:scale-105 transition-all duration-300 ease-in-out opacity-80 hover:opacity-100" %>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- About the Founder Section -->
+<section class="relative bg-white dark:bg-gray-900 py-24 scroll-animate fade-in overflow-hidden">
+  <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+    <h2 class="text-4xl sm:text-5xl font-extrabold text-gray-900 dark:text-white mb-6">
+      👋 Meet <span class="text-amber-500 dark:text-amber-400">Rahul Gupta</span>
+    </h2>
+
+      <a href="https://www.linkedin.com/in/rahul1990gupta/" class="text-gray-400 hover:text-blue-600 dark:hover:text-white transition hover:scale-110">
+        <span class="sr-only">LinkedIn</span>
+    <%= image_tag "rahul-gupta.jpg", alt: "Rahul Gupta", class: "w-40 h-40 mx-auto rounded-full shadow-lg ring-4 ring-amber-200 dark:ring-amber-500 mb-6 transition-transform hover:scale-105" %>
+      </a>
+
+    <p class="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
+      IITian. Founder of Datayama & Datamonk. Over a decade of hiring, building, and mentoring engineers who ship real products 🚢.
+    </p>
+    <blockquote class="italic text-gray-500 dark:text-gray-400 text-lg max-w-xl mx-auto">
+      “We built Datamonk to deliver what colleges didn’t — <span class="text-gray-800 dark:text-white font-semibold">clarity</span>, <span class="text-gray-800 dark:text-white font-semibold">confidence</span>, and a <span class="text-amber-500 dark:text-amber-400 font-semibold">career</span>.”
+    </blockquote>
+  </div>
+
+  <!-- Optional background element -->
+  <div class="absolute -top-10 -left-20 w-96 h-96 bg-amber-600 opacity-20 rounded-full blur-3xl"></div>
+</section>
+
+
+  <!-- Final CTA -->
+  <section class="bg-gradient-to-r from-[#CD9443] via-white to-[#CD9443] dark:from-gray-800 dark:via-gray-900 dark:to-gray-800 py-16 scroll-animate fade-in">
+    <div class="max-w-4xl mx-auto text-center px-6">
+      <h2 class="text-3xl font-semibold mb-4">
+        🚀 Ready to go beyond learning and start getting hired?
+      </h2>
+      <p class="text-lg text-gray-800 dark:text-gray-200 mb-6">
+        Let’s turn your skills into real job offers. Start now — not someday.
+      </p>
+      <%= link_to 'Apply Now →', paths_url, class: 'button button--primary text-base transition-transform duration-200 hover:scale-105' %>
+    </div>
+  </section>
+
   <%= render 'static_pages/home/how_it_works' %>
-
-
   <%= render 'static_pages/home/success_stories', cache: true %>
 
   <% if Rails.env.test? && Feature.enabled?(:test_feature, current_user) %>
