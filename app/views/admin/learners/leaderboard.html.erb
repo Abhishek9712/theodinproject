@@ -4,7 +4,7 @@
       <%= render 'learners' %>
       <%= render 'leaderboard' %>
       <%= render 'proj_submission_leaderb' %>
-      <%= render 'referrals' %>
+      
     </div>
   </div>
 
@@ -20,6 +20,9 @@
               <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Username</th>
               <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Monkcoins</th>
               <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Github Path</th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">No. of referrals</th>
+
+
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
@@ -36,6 +39,9 @@
               </td>
               <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
                 <%= leader.github_path %>
+              </td>
+              <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
+                <%= leader.total_referrals %>
               </td>
             </tr>
           <% end %>

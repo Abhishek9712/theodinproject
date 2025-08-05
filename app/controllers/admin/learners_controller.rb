@@ -40,14 +40,22 @@ module Admin
     def leaderboard
 
       sql = <<-SQL
-        select distinct u.username, u.monkcoins, l.github_path
-        from users u left join (select distinct on (p.user_id) p.user_id, l.github_path
-        from project_submissions p join lessons l on l.id = p.lesson_id
-        where p.is_approved = true
-        order by p.user_id, p.created_at desc) l
-        on u.id = l.user_id
-        where u.monkcoins > 0
-        order by u.monkcoins desc;
+            SELECT u.username, u.monkcoins,l.github_path,
+        COALESCE(r.total_referrals, 0) AS total_referrals FROM users u
+        LEFT JOIN ( SELECT DISTINCT ON (p.user_id) p.user_id, l.github_path
+        FROM project_submissions p
+        JOIN lessons l ON l.id = p.lesson_id
+        WHERE p.is_approved = true
+        ORDER BY p.user_id, p.created_at DESC ) l ON u.id = l.user_id LEFT JOIN ( SELECT 
+            referrers.email,
+              COUNT(*) AS total_referrals
+          FROM users referred
+          JOIN users referrers ON referred.referrer_email = referrers.email
+          GROUP BY referrers.email
+      ) r ON u.email = r.email
+      WHERE u.monkcoins > 0
+      ORDER BY u.monkcoins DESC;
+
       SQL
 
       raw_results = ActiveRecord::Base.connection.exec_query(sql)
@@ -69,20 +77,7 @@ module Admin
         @leaderboard = raw_results.map { |row| OpenStruct.new(row) }
     end
 
-    def referrals
-      sql = <<-SQL
-        select referrers.username, referrers.email, count(*) as total_referrals
-        from users referred
-        join users referrers
-        on referred.referrer_email = referrers.email
-        group by referrers.username, referrers.email
-        order by total_referrals desc;
-      SQL
-
-       raw_results = ActiveRecord::Base.connection.exec_query(sql)
-       @referrals = raw_results.map { |row| OpenStruct.new(row) }
-    end
-
+    
     private
 
     def authorize_admin
