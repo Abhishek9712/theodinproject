@@ -51,7 +51,7 @@ class ApplicationController < ActionController::Base
       u.permit(
         :email, :username, :current_password, :password, :password_confirmation,
         :mobile_number, :college, :degree, :graduation_year,
-        :city, :state, :country, :operating_system, :resume ,:learning_goal
+        :city, :state, :country, :operating_system, :resume,
       )
     end
   end
