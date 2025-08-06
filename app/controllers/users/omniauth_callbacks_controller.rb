@@ -21,7 +21,9 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   private
 
   def update_users_avatar
-    @user.update!(avatar: avatar_from_provider)
+    
+    @user.update_attribute(:avatar, avatar_from_provider)
+
   end
 
   def avatar_needs_updated?
