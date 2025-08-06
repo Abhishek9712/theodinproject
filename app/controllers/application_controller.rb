@@ -38,10 +38,11 @@ class ApplicationController < ActionController::Base
     response.cache_control.replace(no_store: true)
   end
 
-  # ✅ This is the ONLY updated part
+  
   def configure_permitted_parameters
     added_attrs = %i[
       username email password password_confirmation
+       referrer_email
       
     ]
 
@@ -52,6 +53,7 @@ class ApplicationController < ActionController::Base
         :email, :username, :current_password, :password, :password_confirmation,
         :mobile_number, :college, :degree, :graduation_year,
         :city, :state, :country, :operating_system, :resume,
+        
       )
     end
   end

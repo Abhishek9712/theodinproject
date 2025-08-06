@@ -1,7 +1,7 @@
 require 'csv'
 class User < ApplicationRecord
   include PgSearch::Model
-  
+
   def self.to_csv
       attributes=%w[username email mobile_number college degree graduation_year city state country operating_system ]
       CSV.generate(headers: true) do |csv|
@@ -20,6 +20,8 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable, :recoverable,
          :rememberable, :trackable, :validatable,
          :omniauthable, omniauth_providers: %i[github google]
+
+  validate :referrer_email_must_exist, if: -> { referrer_email.present? }
 
   validates :email, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :username, length: { in: 2..100 }
@@ -137,7 +139,14 @@ class User < ApplicationRecord
     new_record? || password.present?
   end
 
+
   private
+
+  def referrer_email_must_exist
+    unless User.exists?(email: referrer_email)
+      errors.add(:referrer_email, "must be a valid existing email")
+    end
+  end
 
   def last_lesson_completed
     lesson_completions.order(created_at: :asc).last

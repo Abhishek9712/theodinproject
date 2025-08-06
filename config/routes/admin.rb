@@ -18,11 +18,13 @@ namespace :admin do # rubocop:disable Metrics/BlockLength
   end
   get  'emails/new', to: 'emails#new', as: :new_email
   post 'emails/send_custom', to: 'emails#send_custom', as: :send_custom_email
-  
+
   resources :flags, only: %i[index show update]
   resources :learners, only: %i[index show destroy] do
     collection do
       get :leaderboard
+      get :project_leaderboard
+      get :referrals
     end
   end
   resources :announcements

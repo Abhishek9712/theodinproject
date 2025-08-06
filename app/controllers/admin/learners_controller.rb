@@ -37,33 +37,47 @@ module Admin
       redirect_to admin_learners_path, notice: 'Learner deleted'
     end
 
-  def leaderboard
-        sql = <<-SQL
-      SELECT ps.user_id, u.username,  ps.max_lesson_id, l.github_path
-      FROM (
-        SELECT user_id, MAX(lesson_id) AS max_lesson_id
-        FROM project_submissions
-        WHERE is_approved = true
-        GROUP BY user_id, is_approved
-      ) ps
-      JOIN users u ON ps.user_id = u.id
-      JOIN lessons l ON ps.max_lesson_id = l.id
-      ORDER BY ps.max_lesson_id DESC;
-    SQL
+    def leaderboard
 
-    @leaderboard = ActiveRecord::Base.connection.exec_query(sql).to_a
+      sql = <<-SQL
+            SELECT u.username, u.monkcoins,l.github_path,
+        COALESCE(r.total_referrals, 0) AS total_referrals FROM users u
+        LEFT JOIN ( SELECT DISTINCT ON (p.user_id) p.user_id, l.github_path
+        FROM project_submissions p
+        JOIN lessons l ON l.id = p.lesson_id
+        WHERE p.is_approved = true
+        ORDER BY p.user_id, p.created_at DESC ) l ON u.id = l.user_id LEFT JOIN ( SELECT 
+            referrers.email,
+              COUNT(*) AS total_referrals
+          FROM users referred
+          JOIN users referrers ON referred.referrer_email = referrers.email
+          GROUP BY referrers.email
+      ) r ON u.email = r.email
+      WHERE u.monkcoins > 0
+      ORDER BY u.monkcoins DESC;
 
+      SQL
 
+      raw_results = ActiveRecord::Base.connection.exec_query(sql)
+      @monkcoins = raw_results.map { |row| OpenStruct.new(row) }
 
-      
-  end
+    end
 
+    def project_leaderboard
 
+      sql = <<-SQL
+        select distinct on (p.user_id) u.username, l.github_path
+        from project_submissions p join lessons l on p.lesson_id = l.id
+        join users u on u.id = p.user_id
+        where p.is_approved = TRUE
+        order by p.user_id, p.created_at desc;
+      SQL
 
+        raw_results = ActiveRecord::Base.connection.exec_query(sql)
+        @leaderboard = raw_results.map { |row| OpenStruct.new(row) }
+    end
 
-
-  
-
+    
     private
 
     def authorize_admin

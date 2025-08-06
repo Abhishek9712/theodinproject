@@ -9,5 +9,7 @@ class AddDetailsToUsers < ActiveRecord::Migration[7.1]
     add_column :users, :country, :string
     add_column :users, :operating_system, :string
     add_column :users, :resume, :string
+    add_column :users, :referrer_email, :string
+    add_column :users, :monkcoins, :integer, default: 0, null: false
   end
 end

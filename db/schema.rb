@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_07_09_122603) do
+ActiveRecord::Schema[7.1].define(version: 2025_08_05_110420) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -389,6 +389,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_07_09_122603) do
     t.string "country"
     t.string "operating_system"
     t.string "resume"
+    t.integer "monkcoins"
+    t.string "referrer_email"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["search_tsvector"], name: "index_users_on_search_tsvector", using: :gin
