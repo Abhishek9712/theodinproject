@@ -38,8 +38,20 @@
                 <%= leader.monkcoins %>
               </td>
               <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
-                <%= leader.github_path %>
-              </td>
+                                <% if leader.github_path.present? %>
+                                 <strong> <%= leader.github_path
+                                        .split('/')
+                                        .reject(&:blank?)                               
+                                        .map { |p| p.gsub(/^\d+_/, '') }                 
+                                        .last(3)
+                                        .join('<')
+                                        .delete_suffix('.md') %></strong>
+                                <% end %>
+  
+</td>
+
+
+
               <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
                 <%= leader.total_referrals %>
               </td>
