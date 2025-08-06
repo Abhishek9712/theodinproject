@@ -65,17 +65,21 @@ module Admin
 
     def project_leaderboard
 
-      sql = <<-SQL
-        select distinct on (p.user_id) u.username, l.github_path
-        from project_submissions p join lessons l on p.lesson_id = l.id
-        join users u on u.id = p.user_id
-        where p.is_approved = TRUE
-        order by p.user_id, p.created_at desc;
-      SQL
+              sql = <<-SQL
 
-        raw_results = ActiveRecord::Base.connection.exec_query(sql)
-        @leaderboard = raw_results.map { |row| OpenStruct.new(row) }
+            SELECT ps.user_id, u.username, ps.max_lesson_id, l.github_path FROM (
+            SELECT user_id, MAX(lesson_id) AS max_lesson_id
+            FROM project_submissions
+            WHERE is_approved = true
+            GROUP BY user_id, is_approved) ps
+            JOIN users u ON ps.user_id = u.id
+            JOIN lessons l ON ps.max_lesson_id = l.id
+            ORDER BY ps.max_lesson_id DESC;
+            SQL
+            raw_results = ActiveRecord::Base.connection.exec_query(sql)
+            @leaderboard = raw_results.map { |row| OpenStruct.new(row) }
     end
+
 
     
     private
