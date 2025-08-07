@@ -31,7 +31,8 @@ def sqlite_lessons
     'Exercises' => {
       title: 'Exercises',
       description: 'Exercises',
-      is_project: false,
+      is_project: true,
+      accepts_submission: true,
       github_path: '/curriculum2/01_foundation/03_sqlite/05_exercises.md',
       identifier_uuid: 'f4e140dd-42e8-40f6-8b65-63e1bae415c9',
     },

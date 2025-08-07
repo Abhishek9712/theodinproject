@@ -45,7 +45,8 @@ def docker_lessons
     'Knowledge Check' => {
       title: 'Knowledge Check',
       description: 'Knowledge Check',
-      is_project: false,
+      is_project: true,
+      accepts_submission: true,
       github_path: '/curriculum2/01_foundation/04_docker/07_knowledge_check.md',
       identifier_uuid: '0a729800-db9b-4aa2-9aed-c085767aaa48',
     },
