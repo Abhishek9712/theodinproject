@@ -1,4 +1,5 @@
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
+  after_action :send_welcome_email, only: [:github, :google]
   def github
     @user = UserProvider.find_user(auth)
 
@@ -20,6 +21,11 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
 
   private
 
+  def send_welcome_email
+      return unless  @user&.persisted? && @user.sign_in_count == 1 && ENV['STAGING'].nil?
+
+      UserMailer.welcome_email(@user).deliver_now
+  end
   def update_users_avatar
     
     @user.update_attribute(:avatar, avatar_from_provider)
