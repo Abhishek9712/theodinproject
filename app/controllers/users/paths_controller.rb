@@ -8,7 +8,7 @@ module Users
         redirect_to path, notice: "You have selected the #{path.title} path"
       else
         Rails.logger.debug current_user.errors.full_messages.inspect
-        redirect_back(fallback_location: paths_url, alert: "Unable to select the #{path.title} path")
+        redirect_back(fallback_location: paths_url, alert: "Please Complete Your Profile to Select a Path")
       end
     end
 
