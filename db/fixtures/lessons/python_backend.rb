@@ -20,7 +20,7 @@ def python_backend_lessons
       title: 'Database Integration',
       description: 'Database Integration',
       is_project: false,
-      github_path: '/curriculum2/02_python_backend/06_fastapi_getting_started/04_advanced_features.md',
+      github_path: '/curriculum2/02_python_backend/06_fastapi_getting_started/03_database_integration.md',
       identifier_uuid: '00bf3b13-cff6-4825-8d34-6fa200f68bca',
     },
 
@@ -28,7 +28,7 @@ def python_backend_lessons
       title: 'Advanced Features',
       description: 'Advanced Features',
       is_project: false,
-      github_path: '/curriculum2/02_python_backend/06_fastapi_getting_started/05_testing_deployment_capstone.md',
+      github_path: '/curriculum2/02_python_backend/06_fastapi_getting_started/04_advanced_features.md',
       identifier_uuid: 'fd1f9a72-3f23-427b-a024-5962a29c4184',
     },
 
@@ -110,6 +110,23 @@ def python_backend_lessons
       is_project: false,
       github_path: '/curriculum2/02_python_backend/10_django.md',
       identifier_uuid: '96bf6a62-a755-4f6c-8520-594223c090f6',
+    },
+    'Python mini project' => {
+      title: 'Python mini project',
+      description: 'pyhton mini project',
+      is_project: true,
+      accepts_submission: true,
+      github_path: 'curriculum2/02_python_backend/11_mini_project.md',
+      identifier_uuid: '44da39cc-b338-4d69-9bf7-1c4a21cf3028'
+    },
+
+    'Python capstone project' => {
+      title: 'Python capstone project',
+      description: 'python capstone project',
+      is_project: true,
+      accepts_submission: true,
+      github_path: 'curriculum2/02_python_backend/06_fastapi_getting_started/06_Final_Capstone_project.md',
+      identifier_uuid: '03dda982-823a-4ab3-b8ed-28ebb362d21c'
     }
 
   }

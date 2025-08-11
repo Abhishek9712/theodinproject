@@ -76,7 +76,8 @@ course.add_section do |section|
 
   section.add_lessons(
     data_engineering_lessons.fetch('Data Visualization Tools Intro'),
-    data_engineering_lessons.fetch('Data Visualization Tools Overview')
+    data_engineering_lessons.fetch('Data Visualization Tools Overview'),
+    data_engineering_lessons.fetch('Data visualization project')
   )
 end
 
@@ -91,17 +92,20 @@ course.add_section do |section|
   section.add_lessons(
     data_engineering_lessons.fetch('Storage 01_duckdb Intro'),
     data_engineering_lessons.fetch('Storage 01_duckdb DuckDB'),
+    data_engineering_lessons.fetch('duckdb project'),
     data_engineering_lessons.fetch('Storage 02_postgresql Intro'),
     data_engineering_lessons.fetch('Storage 02_postgresql Data Types'),
     data_engineering_lessons.fetch('Storage 02_postgresql Scale and Speed'),
     data_engineering_lessons.fetch('Storage 02_postgresql Extensions'),
+    data_engineering_lessons.fetch('postgres project'),
     data_engineering_lessons.fetch('Storage 03_clickhouse Intro'),
     data_engineering_lessons.fetch('Storage 03_clickhouse Columnar Storage'),
     data_engineering_lessons.fetch('Storage 03_clickhouse Data Compression'),
     data_engineering_lessons.fetch('Storage 03_clickhouse Performance'),
+    data_engineering_lessons.fetch('clickhouse project'),
     data_engineering_lessons.fetch('Storage 04_lakehouse Intro'),
     data_engineering_lessons.fetch('Storage 04_lakehouse Delta Intro'),
-    data_engineering_lessons.fetch('Storage 04_lakehouse Polars Delta')
+    data_engineering_lessons.fetch('Storage 04_lakehouse Polars Delta'),
   )
 end
 
@@ -139,7 +143,8 @@ course.add_section do |section|
     data_engineering_lessons.fetch('Analytics 01_intro_visualization'),
     data_engineering_lessons.fetch('Analytics 02_tools'),
     data_engineering_lessons.fetch('Analytics 03_seaborn'),
-    data_engineering_lessons.fetch('Analytics 04_superset')
+    data_engineering_lessons.fetch('Analytics 04_superset'),
+    data_engineering_lessons.fetch('Analytics and reporting ')
   )
 end
 
