@@ -110,6 +110,23 @@ def python_backend_lessons
       is_project: false,
       github_path: '/curriculum2/02_python_backend/10_django.md',
       identifier_uuid: '96bf6a62-a755-4f6c-8520-594223c090f6',
+    },
+    'Python mini project' => {
+      title: 'Python mini project',
+      description: 'pyhton mini project',
+      is_project: true,
+      accepts_submission: true,
+      github_path: 'curriculum2/02_python_backend/11_mini_project.md',
+      identifier_uuid: '44da39cc-b338-4d69-9bf7-1c4a21cf3028'
+    },
+
+    'Python capstone project' => {
+      title: 'Python capstone project',
+      description: 'python capstone project',
+      is_project: true,
+      accepts_submission: true,
+      github_path: 'curriculum2/02_python_backend/06_fastapi_getting_started/06_Final_Capstone_project.md',
+      identifier_uuid: '03dda982-823a-4ab3-b8ed-28ebb362d21c'
     }
 
   }

@@ -27,7 +27,8 @@ def data_engineering_lessons
     'SQLite: Power and Pitfalls' => {
       title: 'SQLite: Power and Pitfalls',
       description: 'SQLite: Power and Pitfalls',
-      is_project: false,
+      is_project: true,
+      accepts_submission: true,
       github_path: '/curriculum2/03_data_engg/02_sql_sqlite/02_sqlite_power_and_pitfalls.md',
       identifier_uuid: '670dbcbf-8ac7-45ea-ae8c-be2c51d2df43',
     },
@@ -164,7 +165,8 @@ def data_engineering_lessons
     'Storage 04_lakehouse Polars Delta' => {
       title: 'Storage Lakehouse Polars Delta',
       description: 'Delta and Polars',
-      is_project: false,
+      is_project: true,
+      accepts_submission: true,
       github_path: '/curriculum2/03_data_engg/04_storage/04_lakehouse/02_polars_delta.md',
       identifier_uuid: 'ac83f9fa-0ec1-426f-afcb-7ec2505af55a',
     },
@@ -309,6 +311,49 @@ def data_engineering_lessons
       accepts_submission: true,
       github_path: '/curriculum2/03_data_engg/07_distributed_data_processing/03_project.md',
       identifier_uuid: '311071d8-cb49-41df-97bf-fcfcd58b169d',
-    }
-  }
+    },
+    'duckdb project' => {
+       title: 'duckdb project',
+       description: 'duckdb project',
+       is_project: true,
+       accepts_submission: true,
+       github_path: 'curriculum2/03_data_engg/04_storage/01_duckdb/02_duckdb_project.md',
+       identifier_uuid: "d139a928-9d0b-42e9-8e8f-7ba3a506b0bc"
+    },
+
+    'postgres project' => {
+      title: 'postgres project',
+      description: 'postgres project',
+      is_project: true,
+      accepts_submission: true,
+      github_path: 'curriculum2/03_data_engg/04_storage/02_postgresql/04_postgres_project.md',
+      identifier_uuid: "09b6f821-0d88-4c0c-9fe6-7f5060f2847f"
+
+  },
+    'clickhouse project' => {
+      title: 'clickhouse project',
+      description: 'clickhouse project',
+      is_project: true,
+      accepts_submission: true,
+      github_path: 'curriculum2/03_data_engg/04_storage/03_clickhouse/04_clickhouse_project.md',
+      identifier_uuid: "b65b9426-1b94-492c-b0f9-34f35bca0efe",
+  },
+
+  'Analytics and reporting ' => {
+      title: 'Analytics and reporting',
+      description: 'Analytics and reporting',
+      is_project: true,
+      accepts_submission: true,
+      github_path: 'curriculum2/03_data_engg/06_analytics_and_reporting/05_project_analtics_and_reporting.md',
+      identifier_uuid: "276bb48b-517c-4c21-8e08-b80a6a2abf7f"
+  },
+  'Data visualization project' => {
+      title: 'Data visualization project',
+      description: 'Data visualization project',
+      is_project: true,
+      accepts_submission: true,
+      github_path: 'curriculum2/03_data_engg/04_data_visualization_tools/02_data_visualization_project.md',
+      identifier_uuid: "369e1433-0985-4d95-a02d-8916cef3fdff"
+  },
+}
 end

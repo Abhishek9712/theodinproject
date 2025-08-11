@@ -34,6 +34,7 @@ course.add_section do |section|
     python_backend_lessons.fetch('Python Toolbox'),
     python_backend_lessons.fetch('Python Getting Started'),
     python_backend_lessons.fetch('Level Up Python Exercises'),
+    python_backend_lessons.fetch('Python mini project'),
   )
 end
 
@@ -50,7 +51,8 @@ course.add_section do |section|
     python_backend_lessons.fetch('Basic API Features'),
     python_backend_lessons.fetch('Database Integration'),
     python_backend_lessons.fetch('Advanced Features'),
-    python_backend_lessons.fetch('Testing and Deployment Capstone')
+    python_backend_lessons.fetch('Testing and Deployment Capstone'),
+    python_backend_lessons.fetch('Python capstone project'),
   )
 end
 
