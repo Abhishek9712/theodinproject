@@ -20,7 +20,7 @@ def python_backend_lessons
       title: 'Database Integration',
       description: 'Database Integration',
       is_project: false,
-      github_path: '/curriculum2/02_python_backend/06_fastapi_getting_started/04_advanced_features.md',
+      github_path: '/curriculum2/02_python_backend/06_fastapi_getting_started/03_database_integration.md',
       identifier_uuid: '00bf3b13-cff6-4825-8d34-6fa200f68bca',
     },
 
@@ -28,7 +28,7 @@ def python_backend_lessons
       title: 'Advanced Features',
       description: 'Advanced Features',
       is_project: false,
-      github_path: '/curriculum2/02_python_backend/06_fastapi_getting_started/05_testing_deployment_capstone.md',
+      github_path: '/curriculum2/02_python_backend/06_fastapi_getting_started/04_advanced_features.md',
       identifier_uuid: 'fd1f9a72-3f23-427b-a024-5962a29c4184',
     },
 
