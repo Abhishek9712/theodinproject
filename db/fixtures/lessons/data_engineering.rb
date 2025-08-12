@@ -62,7 +62,7 @@ def data_engineering_lessons
       title: 'Data Visualization Tools Overview',
       description: 'Data Visualization Tools Overview',
       is_project: false,
-      github_path: '/curriculum2/03_data_engg/04_data_visualization_tools/02_tools.md',
+      github_path: '/curriculum2/03_data_engg/04_data_visualization_tools/01_tools.md',
       identifier_uuid: 'c02259d8-3c10-41f6-bbe5-319229196b36',
     },
 
