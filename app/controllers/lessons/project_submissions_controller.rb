@@ -1,10 +1,13 @@
 module Lessons
   class ProjectSubmissionsController < ApplicationController
+    
+
     include Sortable
 
     before_action :authenticate_user!
     before_action :set_lesson
     before_action :can_add_solution
+    
 
     def index
       project_submissions = @lesson
@@ -25,6 +28,13 @@ module Lessons
     end
 
     def create
+      
+      if current_user.mobile_number.blank?
+        flash[:alert] = "Please complete your profile before submitting."
+        redirect_back(fallback_location: edit_user_registration_path)
+        return
+      end
+          
       @project_submission = current_user.project_submissions.new(project_submission_params.merge(lesson: @lesson))
 
       respond_to do |format|
@@ -64,6 +74,11 @@ module Lessons
     end
 
     private
+  
+
+
+
+
 
     def mark_liked_project_submissions
       ProjectSubmissions::MarkLiked.call(
