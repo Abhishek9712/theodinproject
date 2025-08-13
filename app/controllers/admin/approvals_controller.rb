@@ -13,6 +13,22 @@ module Admin
       update_submission(true, 'Submission approved!')
     end
 
+    def custom_reject_form
+      @project_submission = ProjectSubmission.find(params[:id])
+    end
+
+    def send_custom_rejection
+      @project_submission = ProjectSubmission.find(params[:id])
+      user = @project_submission.user
+      subject = "Project Submission Rejection"
+      message = params[:message]
+
+      @project_submission.update(is_approved: false)
+
+      UserMailer.custom_email(user, subject, message).deliver_now
+      redirect_to admin_approvals_path, notice: "Custom rejection email sent to #{user.email}."
+    end
+
     def reject
       update_submission(false, 'Submission rejected!')
     end

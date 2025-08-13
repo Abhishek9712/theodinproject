@@ -35,6 +35,17 @@ Rails.application.routes.draw do
     resource :webhooks, only: :create, defaults: { formats: :json }
   end
 
+  namespace :admin do
+    resources :approvals, only: [:index, :show] do
+      member do 
+        get :custom_email
+        post :send_custom_rejection
+        get :custom_reject_form
+        patch :custom_reject
+      end
+    end
+  end
+
   namespace :api do
     resources :points, only: %i[index show create]
   end
