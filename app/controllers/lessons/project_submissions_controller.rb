@@ -28,7 +28,7 @@ module Lessons
     def create
 
       if current_user.mobile_number.blank?
-        flash[:alert] = "Please complete your profile before submitting."
+        flash[:alert] = "Please Complete Your Profile Before submitting your solution."
         respond_to do |format|
           format.turbo_stream do
             render turbo_stream: turbo_stream.update(
@@ -37,7 +37,7 @@ module Lessons
               locals: { flash: flash }
             )
           end
-          format.html { redirect_to lesson_path(@lesson) }
+          
         end
         return
       end
