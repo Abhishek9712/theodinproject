@@ -5,13 +5,14 @@ module Lessons
     before_action :authenticate_user!
     before_action :set_lesson
     before_action :can_add_solution
+   
 
     def index
       project_submissions = @lesson
         .project_submissions
         .only_public
         .sort_by_params(sort_column_for(ProjectSubmission), sort_direction)
-
+       
       @pagy, @project_submissions = pagy(project_submissions.includes(:user), items: params.fetch(:limit, 15))
       mark_liked_project_submissions
     end
@@ -25,12 +26,26 @@ module Lessons
     end
 
     def create
+
+      if current_user.mobile_number.blank?
+        flash[:alert] = "Please Complete Your Profile Before submitting your solution."
+        respond_to do |format|
+          format.turbo_stream do
+            render turbo_stream: turbo_stream.update(
+              "flash-messages",
+              partial: "shared/flash",
+              locals: { flash: flash }
+            )
+          end
+          
+        end
+        return
+      end
       @project_submission = current_user.project_submissions.new(project_submission_params.merge(lesson: @lesson))
 
       respond_to do |format|
         if @project_submission.save
           @project_submission.like(current_user)
-
           format.html { redirect_to lesson_path(@lesson), notice: 'Project submitted' }
           format.turbo_stream
         else
@@ -41,7 +56,6 @@ module Lessons
 
     def update
       @project_submission = current_user.project_submissions.find(params[:id])
-
       @project_submission.is_approved = nil
 
       respond_to do |format|
@@ -64,6 +78,9 @@ module Lessons
     end
 
     private
+
+    
+
 
     def mark_liked_project_submissions
       ProjectSubmissions::MarkLiked.call(
@@ -88,7 +105,7 @@ module Lessons
 
     def can_add_solution
       return if @lesson.accepts_submission?
-
+      
       redirect_to lesson_url(@lesson), alert: 'This project does not accept submissions'
     end
   end
