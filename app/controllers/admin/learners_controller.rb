@@ -9,7 +9,7 @@ module Admin
                 User.order(created_at: :desc)
               end
 
-      @pagy, @learners = pagy(users, items: 20)
+      @pagy, @learners = pagy(users)
       respond_to do |format|
         format.html
         format.csv do
@@ -59,7 +59,10 @@ module Admin
       SQL
 
       raw_results = ActiveRecord::Base.connection.exec_query(sql)
-      @monkcoins = raw_results.map { |row| OpenStruct.new(row) }
+      monkcoins_array = raw_results.map { |row| OpenStruct.new(row) }
+
+      @pagy, @monkcoins = pagy_array(monkcoins_array)
+
 
     end
 
@@ -77,7 +80,10 @@ module Admin
             ORDER BY ps.max_lesson_id DESC;
             SQL
             raw_results = ActiveRecord::Base.connection.exec_query(sql)
-            @leaderboard = raw_results.map { |row| OpenStruct.new(row) }
+            project_leaderboard_array = raw_results.map { |row| OpenStruct.new(row) }
+
+            @pagy, @leaderboard = pagy_array(project_leaderboard_array)
+
     end
 
 
