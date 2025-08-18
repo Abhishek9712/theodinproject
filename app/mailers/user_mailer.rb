@@ -14,11 +14,6 @@ class UserMailer < ApplicationMailer
     send_email(user, 'Your Submission Has Been Approved')
   end
 
-  def custom_email(user, subject, message)
-    @message = message
-    mail(to: user.email, subject: subject)
-  end
-
   def rejection_email(user, submission)
     @submission = submission
     send_email(user, 'Your Submission Was Rejected')
