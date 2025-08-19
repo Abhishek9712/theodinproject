@@ -2,11 +2,11 @@ require 'active_support/core_ext/integer/time'
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
-  config.active_record.encryption = {
-  primary_key: Rails.application.credentials.active_record_encryption[:primary_key],
-  deterministic_key: Rails.application.credentials.active_record_encryption[:deterministic_key],
-  key_derivation_salt: Rails.application.credentials.active_record_encryption[:key_derivation_salt]
-  }
+  # config.active_record.encryption = {
+  # primary_key: Rails.application.credentials.active_record_encryption[:primary_key],
+  # deterministic_key: Rails.application.credentials.active_record_encryption[:deterministic_key],
+  # key_derivation_salt: Rails.application.credentials.active_record_encryption[:key_derivation_salt]
+  # }
   # Code is not reloaded between requests.
   config.enable_reloading = false
 
