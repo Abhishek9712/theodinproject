@@ -143,10 +143,13 @@ class User < ApplicationRecord
   private
 
   def referrer_email_must_exist
-    unless User.exists?(email: referrer_email)
+    if referrer_email == email
+      errors.add(:referrer_email, "cannot be your own email")
+    elsif !User.exists?(email: referrer_email)
       errors.add(:referrer_email, "must be a valid existing email")
     end
   end
+
 
   def last_lesson_completed
     lesson_completions.order(created_at: :asc).last

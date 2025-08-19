@@ -25,6 +25,7 @@ module Users
       :city,
       :state,
       :country,
+      :referrer_email,
       :operating_system,
       :resume,
       )
