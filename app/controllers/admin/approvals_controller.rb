@@ -13,9 +13,15 @@ module Admin
       update_submission(true, 'Submission approved!')
     end
 
+
     def reject
-      update_submission(false, 'Submission rejected!')
+      redirect_to admin_new_email_path(
+        submission_id: @project_submission.id,
+        user_id: @project_submission.user.id
+      )
+      
     end
+
 
     def show; end
 
