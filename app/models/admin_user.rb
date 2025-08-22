@@ -9,7 +9,8 @@ class AdminUser < ApplicationRecord
   devise :two_factor_authenticatable
   devise :invitable, :recoverable, :trackable, :timeoutable, :validatable,
          password_length: 8..128
-
+  
+  has_many :blogs, dependent: :destroy
   has_many :flags, foreign_key: :resolved_by_id, inverse_of: :resolved_by, dependent: :restrict_with_exception
   has_many :announcements, foreign_key: :created_by_id, inverse_of: :created_by, dependent: :restrict_with_exception
 

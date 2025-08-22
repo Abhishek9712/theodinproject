@@ -922,6 +922,26 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@rails/actiontext@npm:^8.0.201":
+  version: 8.0.201
+  resolution: "@rails/actiontext@npm:8.0.201"
+  dependencies:
+    "@rails/activestorage": "npm:>= 8.0.0-alpha"
+  peerDependencies:
+    trix: ^2.0.0
+  checksum: 10c0/4b7dadc53d19958ac2416020937fea3e0cbd00e9087ac9c2ec44959e3257a166e27ce686fd1c6e8e55cae22e729f537c35c2271e2c5988e26d23af9c1f0fd5ff
+  languageName: node
+  linkType: hard
+
+"@rails/activestorage@npm:>= 8.0.0-alpha":
+  version: 8.0.201
+  resolution: "@rails/activestorage@npm:8.0.201"
+  dependencies:
+    spark-md5: "npm:^3.0.1"
+  checksum: 10c0/dd398b3e94796072d3f7dddd356821a4953bfefe9db3227e6e8961c83df8d3cfa0528972b09169bbe75d3e0038cb9cb530cb592da29423ec536f1ae1d52f3ff8
+  languageName: node
+  linkType: hard
+
 "@rails/request.js@npm:^0.0.12":
   version: 0.0.12
   resolution: "@rails/request.js@npm:0.0.12"
@@ -5884,6 +5904,7 @@ __metadata:
   dependencies:
     "@hotwired/stimulus": "npm:^3.2.2"
     "@hotwired/turbo-rails": "npm:^8.0.13"
+    "@rails/actiontext": "npm:^8.0.201"
     "@rails/request.js": "npm:^0.0.12"
     "@sentry/esbuild-plugin": "npm:^3.5.0"
     "@stimulus/polyfills": "npm:^2.0.0"
@@ -5910,6 +5931,7 @@ __metadata:
     stylelint-config-standard: "npm:^38.0.0"
     tailwindcss: "npm:4.1.7"
     tippy.js: "npm:^6.3.7"
+    trix: "npm:^2.1.15"
   languageName: unknown
   linkType: soft
 
@@ -6165,6 +6187,13 @@ __metadata:
   version: 1.2.1
   resolution: "source-map-js@npm:1.2.1"
   checksum: 10c0/7bda1fc4c197e3c6ff17de1b8b2c20e60af81b63a52cb32ec5a5d67a20a7d42651e2cb34ebe93833c5a2a084377e17455854fee3e21e7925c64a51b6a52b0faf
+  languageName: node
+  linkType: hard
+
+"spark-md5@npm:^3.0.1":
+  version: 3.0.2
+  resolution: "spark-md5@npm:3.0.2"
+  checksum: 10c0/3fd11735eac5e7d60d6006d99ac0a055f148a89e9baf5f0b51ac103022dec30556b44190b37f6737ca50f81e8e50dc13e724f9edf6290c412ff5ab2101ce7780
   languageName: node
   linkType: hard
 
@@ -6560,6 +6589,15 @@ __metadata:
   version: 0.0.3
   resolution: "tr46@npm:0.0.3"
   checksum: 10c0/047cb209a6b60c742f05c9d3ace8fa510bff609995c129a37ace03476a9b12db4dbf975e74600830ef0796e18882b2381fb5fb1f6b4f96b832c374de3ab91a11
+  languageName: node
+  linkType: hard
+
+"trix@npm:^2.1.15":
+  version: 2.1.15
+  resolution: "trix@npm:2.1.15"
+  dependencies:
+    dompurify: "npm:^3.2.5"
+  checksum: 10c0/fb1b53d03e13d007a21c7417bbc994b24073a48d51b94bee679f8bb748b2e2cf9469372b3292d40f27bf502a88ab27d43a0c3c08928b708f65741c1f9eca7c77
   languageName: node
   linkType: hard
 

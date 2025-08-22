@@ -110,4 +110,6 @@ Rails.application.routes.draw do
 
   draw(:admin)
 
+  resources :blogs, only: [:index, :show]
+
 end

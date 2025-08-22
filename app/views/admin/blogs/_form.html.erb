@@ -1,0 +1,27 @@
+<%= stylesheet_link_tag 'trix_custom' %>
+
+<%= form_with(model: [:admin, @blog], class: "space-y-4") do |form| %>
+  <div>
+    <%= form.label :title, class: "block font-semibold" %>
+    <%= form.text_field :title, class: "w-[80%] border rounded p-2" %>
+  </div>
+
+  <div >
+    <%= form.label :content, class: "block font-semibold" %>
+    <%= form.rich_text_area :content, class: "w-[80%] border rounded p-2 h-40 " %>
+  </div>
+
+  <div>
+    <%= form.label :published, class: "block font-semibold" %>
+    <%= form.check_box :published %>
+  </div>
+
+  <div>
+    <%= form.label :published_at, class: "block font-semibold" %>
+    <%= form.datetime_select :published_at %>
+  </div>
+
+  <div>
+    <%= form.submit "Save", class: "btn btn-primary" %>
+  </div>
+<% end %>

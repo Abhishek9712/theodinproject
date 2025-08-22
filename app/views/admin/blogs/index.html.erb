@@ -1,0 +1,33 @@
+<div>
+ <div>
+   <h1 class="text-2xl font-bold mb-4">Manage Blogs</h1>
+
+<%= button_to "New Blog", new_admin_blog_path, method: :get, class: "btn btn-primary my-3 bg-gray-200 p-2 rounded text-black active:scale-90" %>
+
+ </div>
+ <div>
+
+<table class="w-full border">
+  <thead>
+    <tr>
+      <th class="p-2 border">Title</th>
+      <th class="p-2 border">Published</th>
+      <th class="p-2 border">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @blogs.each do |blog| %>
+      <tr>
+        <td class="p-2 border"><%= blog.title %></td>
+        <td class="p-2 border"><%= blog.published? ? "Yes" : "No" %></td>
+        <td class="p-2 border">
+          <%= link_to "Edit", edit_admin_blog_path(blog), class: "text-blue-500" %> |
+          <%= link_to "Delete", admin_blog_path(blog), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "text-red-500" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+ </div>
+
+</div>
