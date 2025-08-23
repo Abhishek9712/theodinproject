@@ -1,5 +1,5 @@
 module Admin
-  class BlogsController < Admin::BaseController
+  class BlogsController < BaseController
     before_action :authenticate_admin_user!
     before_action :set_blog, only: [:edit, :update, :destroy]
 
@@ -21,8 +21,8 @@ module Admin
     end
 
     def show
-    @blog = Blog.find_by(slug: params[:id])
-    redirect_to admin_blogs_path, notice: "Viewing blog in admin is not supported" 
+     @blog = Blog.find_by(slug: params[:id])
+     redirect_to admin_blogs_path, notice: "Viewing blog in admin is not supported" 
     end
 
     def update
@@ -33,13 +33,13 @@ module Admin
       end
     end
     def destroy
-    @blog = Blog.find_by(slug: params[:id])
-    if @blog
-    @blog.destroy
-    redirect_to admin_blogs_path, notice: "Blog deleted"
-    else
-    redirect_to admin_blogs_path, alert: "Blog not found"
-    end
+     @blog = Blog.find_by(slug: params[:id])
+      if @blog
+       @blog.destroy
+       redirect_to admin_blogs_path, notice: "Blog deleted"
+      else
+       redirect_to admin_blogs_path, alert: "Blog not found"
+      end
     end
 
     private

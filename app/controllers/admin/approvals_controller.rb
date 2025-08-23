@@ -20,9 +20,6 @@ module Admin
       )
     end
 
-    def show; 
-    end 
-
     private
 
     def authorize_admin
