@@ -40,20 +40,27 @@ module Admin
     def leaderboard
 
       sql = <<-SQL
-            SELECT u.username, u.monkcoins,l.github_path,
-        COALESCE(r.total_referrals, 0) AS total_referrals FROM users u
-        LEFT JOIN ( SELECT DISTINCT ON (p.user_id) p.user_id, l.github_path
-        FROM project_submissions p
-        JOIN lessons l ON l.id = p.lesson_id
-        WHERE p.is_approved = true
-        ORDER BY p.user_id, p.created_at DESC ) l ON u.id = l.user_id LEFT JOIN ( SELECT 
-            referrers.email,
-              COUNT(*) AS total_referrals
-          FROM users referred
-          JOIN users referrers ON referred.referrer_email = referrers.email
-          GROUP BY referrers.email
+      SELECT u.username, u.monkcoins, l.github_path,
+      COALESCE(r.total_referrals, 0) AS total_referrals
+      FROM users u
+      LEFT JOIN (
+      SELECT DISTINCT ON (p.user_id) p.user_id, l.github_path
+      FROM project_submissions p
+      JOIN lessons l ON l.id = p.lesson_id
+      WHERE p.is_approved = true
+      ORDER BY p.user_id, p.created_at DESC
+      ) l ON u.id = l.user_id
+      LEFT JOIN (
+      SELECT
+      referrers.email,
+      COUNT(*) AS total_referrals
+      FROM users referred
+      JOIN users referrers ON referred.referrer_email = referrers.email
+      GROUP BY referrers.email
       ) r ON u.email = r.email
+      LEFT JOIN admin_users au ON u.email = au.email
       WHERE u.monkcoins > 0
+      AND (au.role IS NULL OR au.role NOT IN ('moderator', 'maintainer'))
       ORDER BY u.monkcoins DESC;
 
       SQL
@@ -68,15 +75,19 @@ module Admin
 
     def project_leaderboard
 
-              sql = <<-SQL
+          sql = <<-SQL
 
-            SELECT ps.user_id, u.username, ps.max_lesson_id, l.github_path FROM (
+            SELECT ps.user_id, u.username, ps.max_lesson_id, l.github_path
+            FROM (
             SELECT user_id, MAX(lesson_id) AS max_lesson_id
             FROM project_submissions
             WHERE is_approved = true
-            GROUP BY user_id, is_approved) ps
+            GROUP BY user_id, is_approved
+            ) ps
             JOIN users u ON ps.user_id = u.id
             JOIN lessons l ON ps.max_lesson_id = l.id
+            LEFT JOIN admin_users au ON u.email = au.email
+            WHERE au.role IS NULL OR au.role NOT IN ('moderator', 'maintainer')
             ORDER BY ps.max_lesson_id DESC;
             SQL
             raw_results = ActiveRecord::Base.connection.exec_query(sql)
