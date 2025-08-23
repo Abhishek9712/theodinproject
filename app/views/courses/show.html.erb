@@ -1,14 +1,38 @@
 <%= title(@course.title) %>
 
-<div class="page-container">
-  <div class="max-w-3xl mx-auto">
-    <%= render 'courses/course/banner', course: @course, path: @path %>
+<div class="page-container pt-1 bg-white dark:bg-gray-900">
+  <% if user_signed_in? && @leaderboard.present? %>
+    <div class="max-w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <div class="hidden lg:block lg:col-span-2"></div>
 
-    <div class="mb-6">
-      <h2 class="text-lg font-medium mb-1 text-gray-700 dark:text-gray-300">Overview</h2>
-      <p class="text-gray-500 dark:text-gray-400 prose max-w-none"><%= @course.description %></p>
+      <div class="lg:col-span-6">
+        <%= render 'courses/course/banner', course: @course, path: @path %>
+
+        <div class="mb-6">
+          <h2 class="text-lg font-medium mb-1 text-gray-700 dark:text-gray-300">Overview</h2>
+          <p class="text-gray-500 dark:text-gray-400 prose max-w-none"><%= @course.description %></p>
+        </div>
+
+        <%= render @sections, locals: { course: @course } %>
+      </div>
+
+      <div class="lg:col-span-4">
+        <%= render 'shared/student_leaderboard', leaderboard: @leaderboard %>
+      </div>
     </div>
 
-    <%= render @sections, locals: { course: @course } %>
-  </div>
+  <% else %>
+    <%# NO SIGN IN OR NO LEADERBOARD, CONTENT CENTER %>
+    <div class="max-w-3xl mx-auto">
+      <%= render 'courses/course/banner', course: @course, path: @path %>
+
+      <div class="mb-6">
+        <h2 class="text-lg font-medium mb-1 text-gray-700 dark:text-gray-300">Overview</h2>
+        <p class="text-gray-500 dark:text-gray-400 prose max-w-none"><%= @course.description %></p>
+      </div>
+
+      <%= render @sections, locals: { course: @course } %>
+    </div>
+  <% end %>
 </div>
