@@ -1,7 +1,5 @@
 module Admin
   class TwoFactorAuthenticationController < Admin::BaseController
-    skip_before_action :ensure_two_factor_enabled
-
     def new
       if current_admin_user.two_factor_enabled?
         redirect_to admin_dashboard_path, status: :see_other, alert: 'Two factor authentication is already enabled.'
