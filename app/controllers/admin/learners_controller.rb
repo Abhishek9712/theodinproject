@@ -1,5 +1,6 @@
 module Admin
   class LearnersController < Admin::BaseController
+    before_action :authorize_for_learners
     before_action :authorize_admin, only: %i[destroy]
 
     def index
@@ -106,5 +107,13 @@ module Admin
 
       redirect_to admin_learners_path, alert: 'You are not authorized to perform this action'
     end
+
+    def authorize_for_learners
+
+      return if AdminUserPolicy.new(current_admin_user).view_learners?
+
+      redirect_to admin_root_path, alert: 'You are not authorized'
+    end
+
   end
 end

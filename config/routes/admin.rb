@@ -28,7 +28,7 @@ namespace :admin do # rubocop:disable Metrics/BlockLength
     end
   end
   resources :announcements
-  resource :two_factor_authentication, only: %i[new create], controller: :two_factor_authentication
+  # resource :two_factor_authentication, only: %i[new create], controller: :two_factor_authentication
 
   resources :team_members do
     resources :password_resets, only: %i[create], controller: 'team_members/password_resets'

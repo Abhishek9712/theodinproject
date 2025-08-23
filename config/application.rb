@@ -16,6 +16,11 @@ module Theodinproject
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w[assets tasks generators]) # TODO
     config.add_autoload_paths_to_load_path = false
+    # Set application time zone to Indian Standard Time (IST)
+    config.time_zone = 'Kolkata'
+
+    #  Keep DB timestamps in UTC for consistency, convert when loading
+    config.active_record.default_timezone = :utc
 
     # Settings in config/environments/* take precedence over those specified here.
     # Application configuration can go into files in config/initializers

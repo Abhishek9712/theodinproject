@@ -6,7 +6,7 @@ module Admin
     include CurrentTheme
 
     before_action :authenticate_admin_user!
-    before_action :ensure_two_factor_enabled, if: :current_admin_user
+    # before_action :ensure_two_factor_enabled, if: :current_admin_user
     before_action :set_current_admin_user
 
     private

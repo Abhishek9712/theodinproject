@@ -1,25 +1,30 @@
 <%
 nav_links = [
-  { name: 'Dashboard', path: admin_root_path, icon: 'home' },
-  { name: 'Learners', path: admin_learners_path, icon: 'users' },
-  { name: 'Flags', path: admin_flags_path, icon: 'flag-outline' },
-  { name: 'Announcements', path: admin_announcements_path, icon: 'megaphone' },
-  { name: 'Team', path: admin_team_path, icon: 'user-group' },
+  { name: 'Dashboard', path: admin_root_path, icon: 'home', roles: [:core] },
+  { name: 'Learners', path: admin_learners_path, icon: 'users', roles: [:core, :maintainer] },
+  { name: 'Flags', path: admin_flags_path, icon: 'flag-outline', roles: [:core] },
+  { name: 'Announcements', path: admin_announcements_path, icon: 'megaphone', roles: [:core] },
+  { name: 'Team', path: admin_team_path, icon: 'user-group', roles: [:core] },
   {
-    name: 'Analytics', icon: 'chart-bar', nested_nav_links: [
+    name: 'Analytics', icon: 'chart-bar', roles: [:core],
+    nested_nav_links: [
       { name: 'Lesson completions', path: admin_reports_lesson_completions_path },
       { name: 'Users', path: admin_reports_users_path },
     ].concat(Path.order_by_position.flat_map { |path| { name: "#{path.title} path", path: admin_reports_path_path(path) } })
   },
   {
-    name: 'Tools', icon: 'wrench-screwdriver', nested_nav_links: [
+    name: 'Tools', icon: 'wrench-screwdriver', roles: [:core],
+    nested_nav_links: [
       { name: 'Sidekiq', path: admin_sidekiq_web_path },
       { name: 'Feature flags', path: admin_feature_flags_path },
     ]
   },
-  { name: 'Approval', path: admin_approvals_path, icon: 'approve' },
-  {name: 'Custom Emails', path: admin_new_email_path, icon: 'emails'  }
+  { name: 'Approval', path: admin_approvals_path, icon: 'approve', roles: [:core, :maintainer] },
+  { name: 'Custom Emails', path: admin_new_email_path, icon: 'emails', roles: [:core ,:maintainer] }
 ]
+
+# filter based on current_admin_user.role
+nav_links = nav_links.select { |link| link[:roles].include?(current_admin_user.role.to_sym) }
 %>
 
 <!-- Off-canvas menu for mobile, show/hide based on off-canvas menu state. -->

@@ -1,5 +1,6 @@
 module Admin
   class TeamMembersController < Admin::BaseController
+    before_action :authorize_for_team
     def index
       @pending_team_members = AdminUser.awaiting_activation.ordered
       @active_team_members = AdminUser.activated.ordered
@@ -21,6 +22,14 @@ module Admin
       else
         redirect_to admin_team_path, alert: 'Only pending team members can be removed'
       end
+    end
+
+    private
+
+    def authorize_for_team
+      return if AdminUserPolicy.new(current_admin_user).view_team?
+
+      redirect_to admin_root_path, alert: 'You are not authorized'
     end
   end
 end

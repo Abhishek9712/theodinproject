@@ -68,6 +68,10 @@ class AdminUser < ApplicationRecord
     end
   end
 
+  def after_database_authentication
+    activate! if awaiting_activation?
+  end
+
   private
 
   def log_status_change

@@ -27,6 +27,28 @@ class AdminUserPolicy
     admin_user.core?
   end
 
+  def view_learners?
+    admin_user.core? || admin_user.maintainer?
+  end
+  def view_emails?
+    admin_user.core? || admin_user.maintainer?
+  end
+
+  def view_approval?
+    admin_user.core? || admin_user.maintainer?
+  end
+
+  def view_flags?
+    admin_user.core?
+  end
+
+  def view_announcements?
+    admin_user.core?
+  end
+  def view_team?
+    admin_user.core?
+  end
+
   private
 
   attr_reader :admin_user
