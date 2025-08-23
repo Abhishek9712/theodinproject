@@ -20,5 +20,19 @@ course = path.add_course do |course|
   course.badge_uri = 'badge-foundations.svg'
 end
 
+# ===========================
+# SECTION - Coming Soon
+# ===========================
+course.add_section do |section|
+  section.title = 'Coming Soon'
+  section.description = 'Coming Soon'
+  section.identifier_uuid = 'e507576e-602a-4192-91bd-9e081b2e8278'
+
+  section.add_lessons(
+    devops_lessons.fetch('Coming Soon'),
+  )
+end
+
+
 course.delete_removed_seeds
 path.delete_removed_courses

@@ -35,6 +35,7 @@ course.add_section do |section|
     python_backend_lessons.fetch('Python Getting Started'),
     python_backend_lessons.fetch('Level Up Python Exercises'),
     python_backend_lessons.fetch('Python mini project'),
+    gen_ai_app_lessons.fetch('Chainlit Project'),
   )
 end
 
