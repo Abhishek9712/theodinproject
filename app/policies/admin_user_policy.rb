@@ -26,7 +26,7 @@ class AdminUserPolicy
   def delete_learner?
     admin_user.core?
   end
-
+  
   private
 
   attr_reader :admin_user
