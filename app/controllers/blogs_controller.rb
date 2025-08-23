@@ -4,6 +4,6 @@ class BlogsController < ApplicationController
   end
 
   def show
-    @blog = Blog.find_by!(slug: params[:id])
+    @blog = Blog.find_by(slug: params[:id])
   end
 end

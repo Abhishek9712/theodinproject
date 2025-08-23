@@ -1,6 +1,14 @@
+require 'simplecov'
+
+SimpleCov.start 'rails'
+
 # This file is copied to spec/ when you run 'rails generate rspec:install'
 require 'spec_helper'
 ENV['RAILS_ENV'] ||= 'test'
+
+require File.expand_path('../config/environment', __dir__)
+
+abort('The Rails environment is running in production mode!') if Rails.env.production?
 require_relative '../config/environment'
 # Prevent database truncation if the environment is production
 abort("The Rails environment is running in production mode!") if Rails.env.production?
@@ -8,6 +16,11 @@ abort("The Rails environment is running in production mode!") if Rails.env.produ
 # that will avoid rails generators crashing because migrations haven't been run yet
 # return unless Rails.env.test?
 require 'rspec/rails'
+Rails.root.glob('spec/support/**/*.rb').each { |f| require f }
+ActiveRecord::Migration[6.0].maintain_test_schema!
+
+require 'dotenv'
+Dotenv.load('.env.test')
 # Add additional requires below this line. Rails is not loaded until this point!
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
@@ -33,6 +46,8 @@ rescue ActiveRecord::PendingMigrationError => e
   abort e.to_s.strip
 end
 RSpec.configure do |config|
+  SeedFu.quiet = true
+
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_paths = [
     Rails.root.join('spec/fixtures')
@@ -60,9 +75,15 @@ RSpec.configure do |config|
   # The different available types are documented in the features, such as in
   # https://rspec.info/features/7-0/rspec-rails
   config.infer_spec_type_from_file_location!
+  config.infer_base_class_for_anonymous_controllers = false
 
   # Filter lines from Rails gems in backtraces.
   config.filter_rails_from_backtrace!
+    config.order = 'random'
+  config.example_status_persistence_file_path = './spec/examples.txt'
+  config.expect_with :rspec do |expectations|
+    expectations.max_formatted_output_length = nil
+  end
   # arbitrary gems may also be filtered via:
   # config.filter_gems_from_backtrace("gem name")
 end
