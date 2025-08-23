@@ -1,12 +1,12 @@
 <%= title(@course.title) %>
 
-<div class="page-container pt-1 bg-white dark:bg-gray-900">
+<div class="bg-gray-50 dark:bg-gray-900 ">
   <% if user_signed_in? && @leaderboard.present? %>
-    <div class="max-w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
-      
-      <div class="hidden lg:block lg:col-span-2"></div>
 
-      <div class="lg:col-span-6">
+    <div style="display: flex; gap: 20px; max-width: 1200px; margin: 0 auto;  ">
+
+      <!-- MAIN CONTENT -->
+      <div style="flex: 2; padding: 20px; min-height: 500px; ">
         <%= render 'courses/course/banner', course: @course, path: @path %>
 
         <div class="mb-6">
@@ -17,14 +17,19 @@
         <%= render @sections, locals: { course: @course } %>
       </div>
 
-      <div class="lg:col-span-4">
-        <%= render 'shared/student_leaderboard', leaderboard: @leaderboard %>
+      <!-- LEADERBOARD -->
+      <div style="flex: 1; left:10px padding: 10px; min-height: 100px;">
+      <div style="position:fixed; max-width:500px;">
+      <%= render 'shared/student_leaderboard', leaderboard: @leaderboard %>
+
       </div>
+      </div>
+
     </div>
 
   <% else %>
-    <%# NO SIGN IN OR NO LEADERBOARD, CONTENT CENTER %>
-    <div class="max-w-3xl mx-auto">
+
+    <div style="max-width: 800px; margin: 0 auto; padding: 20px;">
       <%= render 'courses/course/banner', course: @course, path: @path %>
 
       <div class="mb-6">
@@ -34,5 +39,6 @@
 
       <%= render @sections, locals: { course: @course } %>
     </div>
+
   <% end %>
 </div>
