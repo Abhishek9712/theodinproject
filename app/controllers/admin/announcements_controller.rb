@@ -1,6 +1,5 @@
 module Admin
   class AnnouncementsController < Admin::BaseController
-    before_action :authorize_for_announcements
     def index
       @pagy, @announcements = pagy(Announcement
         .for_status(params.fetch(:status, :active))
@@ -61,12 +60,6 @@ module Admin
         owner: current_admin_user,
         parameters: { params: announcement_params.to_h }
       )
-    end
-
-    def authorize_for_announcements
-      return if AdminUserPolicy.new(current_admin_user).view_announcements?
-
-      redirect_to admin_root_path, alert: 'You are not authorized'
     end
   end
 end

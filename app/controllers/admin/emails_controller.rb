@@ -1,6 +1,5 @@
 module Admin
   class EmailsController < Admin::BaseController
-    before_action :authorize_for_emails
     def new
       @users = User.all
 
@@ -39,13 +38,6 @@ module Admin
           redirect_to admin_dashboard_path, notice: "Email sent to selected users."
         end
       end
-    end
-
-    private
-
-    def authorize_for_emails
-      return if AdminUserPolicy.new(current_admin_user).view_emails?
-      redirect_to admin_root_path, alert: 'You are not authorized'
     end
   end
 end

@@ -1,6 +1,5 @@
 module Admin
   class ApprovalsController < Admin::BaseController
-    before_action :authorize_for_approval
     before_action :set_submission, only: %i[approve reject show]
 
     def index
@@ -50,12 +49,6 @@ module Admin
       end
 
       redirect_to admin_approvals_path, notice: message
-    end
-
-    def authorize_for_approval
-      return if AdminUserPolicy.new(current_admin_user).view_approval?
-
-      redirect_to admin_root_path, alert: 'You are not authorized'
     end
   end
 end
