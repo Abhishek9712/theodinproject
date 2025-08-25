@@ -54,6 +54,8 @@ gem 'turbo-rails', '~> 2.0'
 gem 'view_component', '~> 3.16'
 gem 'csv'
 gem 'dotenv-rails', '~> 3.1'
+gem "actiontext"
+
 
 # https://github.com/jamesmartin/inline_svg/issues/151
 gem 'inline_svg', '~> 1.10'
