@@ -11,73 +11,62 @@ module Admin
     end
 
     def create
-    @blog = current_admin_user.blogs.new(blog_params)
+      @blog = current_admin_user.blogs.new(blog_params)
+      apply_publish_state(@blog)
 
-    case
-     when params[:draft]
-      @blog.published = false
-      @blog.published_at = nil
-     when params[:publish]
-      @blog.published = true
-      @blog.published_at ||= Time.current
-     when params[:schedule]
-      @blog.published = true
-     # published_at is already set from the form
-     end
-
-     if @blog.save
-      redirect_to admin_blogs_path, notice: "Blog was successfully saved."
-     else
-      render :new, status: :unprocessable_entity
-     end
+      if @blog.save
+        redirect_to admin_blogs_path, notice: "Blog was successfully saved."
+      else
+        render :new, status: :unprocessable_entity
+      end
     end
 
     def update
-     case
-     when params[:draft]
-      @blog.published = false
-      @blog.published_at = nil
-     when params[:publish]
-      @blog.published = true
-      @blog.published_at ||= Time.current
-     when params[:schedule]
-      @blog.published = true
-    # published_at stays as set in the form
-    end
+      apply_publish_state(@blog)
 
-    if @blog.update(blog_params)
-     redirect_to admin_blogs_path, notice: "Blog was successfully updated."
-    else
-     render :edit, status: :unprocessable_entity
-    end
+      if @blog.update(blog_params)
+        redirect_to admin_blogs_path, notice: "Blog was successfully updated."
+      else
+        render :edit, status: :unprocessable_entity
+      end
     end
 
     def show
-     @blog = Blog.find_by(slug: params[:id])
-     redirect_to admin_blogs_path, notice: "Viewing blog in admin is not supported" 
+      redirect_to admin_blogs_path, notice: "Viewing blog in admin is not supported"
     end
 
     def destroy
-     @blog = Blog.find_by(slug: params[:id])
       if @blog
-       @blog.destroy
-       redirect_to admin_blogs_path, notice: "Blog deleted"
+        @blog.destroy
+        redirect_to admin_blogs_path, notice: "Blog deleted"
       else
-       redirect_to admin_blogs_path, alert: "Blog not found"
+        redirect_to admin_blogs_path, alert: "Blog not found"
       end
     end
 
     private
 
     def set_blog
-    @blog = Blog.find_by(slug: params[:id])
-    unless @blog
-    redirect_to admin_blogs_path, alert: "Blog not found"
-    end
+      @blog = Blog.find_by(slug: params[:id])
+      redirect_to admin_blogs_path, alert: "Blog not found" unless @blog
     end
 
     def blog_params
       params.require(:blog).permit(:title, :content, :published, :published_at)
+    end
+
+    def apply_publish_state(blog)
+      case
+      when params[:draft]
+        blog.published = false
+        blog.published_at = nil
+      when params[:publish]
+        blog.published = true
+        blog.published_at ||= Time.current
+      when params[:schedule]
+        blog.published = true
+        # published_at stays as set in the form
+      end
     end
   end
 end
