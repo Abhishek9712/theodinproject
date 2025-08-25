@@ -8,7 +8,7 @@
 
   <div>
     <%= form.label :content, class: "block font-semibold" %>
-    <%= form.rich_text_area :content, class: "w-[80%] border rounded p-2 h-40" %>
+    <%= form.rich_text_area :content, data: { controller: "trix-link" }, class: "w-[80%] border rounded p-2 h-40" %>
   </div>
 
   <div>
