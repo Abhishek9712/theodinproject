@@ -1,6 +1,6 @@
 class BlogsController < ApplicationController
   def index
-    @blogs = Blog.published
+    @blogs = Blog.where(published: true).where("published_at <= ?", Time.current).order(published_at: :desc)
   end
 
   def show

@@ -1,33 +1,35 @@
-<div>
- <div>
-   <h1 class="text-2xl font-bold mb-4">Manage Blogs</h1>
+<div class="p-6 bg-white dark:bg-gray-900 rounded-xl shadow-md">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">Manage Blogs</h1>
+    <%= button_to "New Blog",
+      new_admin_blog_path,
+      method: :get,
+      class: "btn my-3 px-4 py-2 rounded-lg bg-gray-200 text-black hover:text-white hover:bg-gray-700 active:scale-95 transition" %>
+  </div>
 
-<%= button_to "New Blog", new_admin_blog_path, method: :get, class: "btn btn-primary my-3 bg-gray-200 p-2 rounded text-black active:scale-90" %>
-
- </div>
- <div>
-
-<table class="w-full border">
-  <thead>
-    <tr>
-      <th class="p-2 border">Title</th>
-      <th class="p-2 border">Published</th>
-      <th class="p-2 border">Actions</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @blogs.each do |blog| %>
-      <tr>
-        <td class="p-2 border"><%= blog.title %></td>
-        <td class="p-2 border"><%= blog.published? ? "Yes" : "No" %></td>
-        <td class="p-2 border">
-          <%= link_to "Edit", edit_admin_blog_path(blog), class: "text-blue-500" %> |
-          <%= link_to "Delete", admin_blog_path(blog), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "text-red-500" %>
-        </td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
- </div>
-
+  <div class="overflow-x-auto">
+    <table class="w-full border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+      <thead class="bg-gray-100 dark:bg-gray-800">
+        <tr>
+          <th class="p-3 border border-gray-200 dark:border-gray-700 text-left text-gray-700 dark:text-gray-200">Title</th>
+          <th class="p-3 border border-gray-200 dark:border-gray-700 text-left text-gray-700 dark:text-gray-200">Published</th>
+          <th class="p-3 border border-gray-200 dark:border-gray-700 text-left text-gray-700 dark:text-gray-200">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+        <% @blogs.each do |blog| %>
+          <tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+            <td class="p-3 text-gray-800 dark:text-gray-100"><%= blog.title %></td>
+            <td class="p-3 text-gray-800 dark:text-gray-100"><%= blog.published? ? "Yes" : "No" %></td>
+            <td class="p-3">
+              <%= link_to "Edit", edit_admin_blog_path(blog), class: "text-blue-600 dark:text-blue-400 hover:underline" %> |
+              <%= link_to "Delete", admin_blog_path(blog),
+                    data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                    class: "text-red-600 dark:text-red-400 hover:underline" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 </div>

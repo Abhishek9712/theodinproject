@@ -19,4 +19,9 @@ class Blog < ApplicationRecord
   def generate_slug
     self.slug ||= title.parameterize
   end
+
+
+  def live?
+    published && (published_at.nil? || published_at <= Time.current)
+  end
 end
