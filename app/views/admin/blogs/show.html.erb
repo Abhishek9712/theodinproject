@@ -1,0 +1,13 @@
+<div class="max-w-3xl mx-auto px-4 py-8">
+  <h1 class="text-3xl font-bold mb-4"><%= @blog.title %></h1>
+  
+  <p class="text-gray-500 text-sm mb-6">
+    Published on <%= @blog.published_at.strftime("%B %d, %Y") if @blog.published_at %>
+  </p>
+
+  <div class="prose prose-lg mb-8">
+    <%= simple_format(@blog.content) %>
+  </div>
+
+  <%= link_to "Back to Blogs", admin_blogs_path, class: "text-blue-600 hover:underline" %>
+</div>

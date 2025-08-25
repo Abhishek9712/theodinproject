@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_08_05_110420) do
+ActiveRecord::Schema[7.1].define(version: 2025_08_22_102903) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -18,6 +18,16 @@ ActiveRecord::Schema[7.1].define(version: 2025_08_05_110420) do
   # Note that some types may not work with other database engines. Be careful if changing database.
   create_enum "admin_roles", ["moderator", "maintainer", "core"]
   create_enum "admin_user_status", ["pending", "activated", "deactivated", "pending_reactivation"]
+
+  create_table "action_text_rich_texts", force: :cascade do |t|
+    t.string "name", null: false
+    t.text "body"
+    t.string "record_type", null: false
+    t.bigint "record_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["record_type", "record_id", "name"], name: "index_action_text_rich_texts_uniqueness", unique: true
+  end
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
@@ -111,6 +121,19 @@ ActiveRecord::Schema[7.1].define(version: 2025_08_05_110420) do
     t.bigint "created_by_id", null: false
     t.index ["created_by_id"], name: "index_announcements_on_created_by_id"
     t.index ["expires_at"], name: "index_announcements_on_expires_at"
+  end
+
+  create_table "blogs", force: :cascade do |t|
+    t.string "title"
+    t.string "slug"
+    t.text "content"
+    t.boolean "published"
+    t.datetime "published_at"
+    t.bigint "admin_user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["admin_user_id"], name: "index_blogs_on_admin_user_id"
+    t.index ["slug"], name: "index_blogs_on_slug", unique: true
   end
 
   create_table "contents", force: :cascade do |t|
@@ -400,6 +423,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_08_05_110420) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "announcements", "admin_users", column: "created_by_id"
+  add_foreign_key "blogs", "admin_users"
   add_foreign_key "contents", "lessons"
   add_foreign_key "flags", "admin_users", column: "resolved_by_id"
   add_foreign_key "flags", "project_submissions"

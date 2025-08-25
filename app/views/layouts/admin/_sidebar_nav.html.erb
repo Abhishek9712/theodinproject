@@ -5,6 +5,7 @@ nav_links = [
   { name: 'Flags', path: admin_flags_path, icon: 'flag-outline', roles: [:core] },
   { name: 'Announcements', path: admin_announcements_path, icon: 'megaphone', roles: [:core] },
   { name: 'Team', path: admin_team_path, icon: 'user-group', roles: [:core] },
+
   {
     name: 'Analytics', icon: 'chart-bar', roles: [:core],
     nested_nav_links: [
@@ -20,11 +21,13 @@ nav_links = [
     ]
   },
   { name: 'Approval', path: admin_approvals_path, icon: 'approve', roles: [:core, :maintainer] },
-  { name: 'Custom Emails', path: admin_new_email_path, icon: 'emails', roles: [:core ,:maintainer] }
+  { name: 'Custom Emails', path: admin_new_email_path, icon: 'emails', roles: [:core ,:maintainer] },
+  { name: 'Blogs', path: admin_blogs_path, icon: 'blog', roles: [:core, :maintainer] }
+
 ]
 
 # filter based on current_admin_user.role
-nav_links = nav_links.select { |link| link[:roles].include?(current_admin_user.role.to_sym) }
+nav_links = nav_links.select { |link| link[:roles]&.include?(current_admin_user.role.to_sym) }
 %>
 
 <!-- Off-canvas menu for mobile, show/hide based on off-canvas menu state. -->

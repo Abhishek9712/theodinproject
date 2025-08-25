@@ -1,0 +1,25 @@
+<%= stylesheet_link_tag 'trix_custom' %>
+
+<%= form_with(model: [:admin, @blog], class: "space-y-4") do |form| %>
+  <div>
+    <%= form.label :title, class: "block font-semibold" %>
+    <%= form.text_field :title, class: "w-[80%] border rounded p-2" %>
+  </div>
+
+  <div>
+    <%= form.label :content, class: "block font-semibold" %>
+    <%= form.rich_text_area :content, class: "w-[80%] border rounded p-2 h-40" %>
+  </div>
+
+  <div>
+  <%= form.label :published_at, "Schedule publish time", class: "block font-semibold" %>
+  <%= form.datetime_field :published_at, min: Time.current.strftime("%Y-%m-%dT%H:%M") %>
+  </div>
+
+  <div class="flex gap-4">
+  <%= form.submit "Save as Draft", name: "draft", class: "btn btn-secondary" %>
+  <%= form.submit "Publish Now", name: "publish", class: "btn btn-primary" %>
+  <%= form.submit "Schedule Post", name: "schedule", class: "btn btn-warning" %>
+</div>
+
+<% end %>

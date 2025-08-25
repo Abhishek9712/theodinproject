@@ -68,6 +68,7 @@ group :development do
   gem 'rubocop-rails', '~> 2.26', require: false
   gem 'rubocop-rspec', '~> 2.25', require: false
   gem 'web-console', '~> 4.2'
+  gem "foreman", "~> 0.89.1"
 end
 
 group :development, :test do
@@ -90,3 +91,4 @@ group :test do
   gem 'vcr', '~> 6.3'
   gem 'webmock', '~> 3.25'
 end
+

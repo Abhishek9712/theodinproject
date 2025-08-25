@@ -52,4 +52,5 @@ namespace :admin do # rubocop:disable Metrics/BlockLength
     resources :paths, only: :show
     resources :users, only: :index
   end
+  resources :blogs
 end

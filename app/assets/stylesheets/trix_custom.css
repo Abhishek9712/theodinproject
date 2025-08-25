@@ -1,0 +1,156 @@
+/* Hide text labels and add icons */
+trix-toolbar .trix-button--icon-bold::before {
+  content: "𝐁";
+  font-weight: bold;
+  font-size: 16px;
+}
+
+trix-toolbar .trix-button--icon-italic::before {
+  content: "𝐼";
+  font-style: italic;
+  font-size: 16px;
+}
+
+trix-toolbar .trix-button--icon-strike::before {
+  content: "S̶";
+  font-size: 16px;
+}
+
+trix-toolbar .trix-button--icon-link::before {
+  content: "🔗";
+  font-size: 14px;
+}
+
+trix-toolbar .trix-button--icon-heading-1::before {
+  content: "H₁";
+  font-weight: bold;
+  font-size: 14px;
+}
+
+trix-toolbar .trix-button--icon-quote::before {
+  content: """";
+  font-size: 18px;
+}
+
+trix-toolbar .trix-button--icon-code::before {
+  content: "</>";
+  font-family: monospace;
+  font-size: 12px;
+}
+
+trix-toolbar .trix-button--icon-bullet-list::before {
+  content: "•";
+  font-size: 16px;
+}
+
+trix-toolbar .trix-button--icon-number-list::before {
+  content: "1.";
+  font-size: 14px;
+}
+
+trix-toolbar .trix-button--icon-decrease-nesting-level::before {
+  content: "←";
+  font-size: 16px;
+}
+
+trix-toolbar .trix-button--icon-increase-nesting-level::before {
+  content: "→";
+  font-size: 16px;
+}
+
+trix-toolbar .trix-button--icon-attach::before {
+  content: "📎";
+  font-size: 14px;
+}
+
+trix-toolbar .trix-button--icon-undo::before {
+  content: "↶";
+  font-size: 16px;
+}
+
+trix-toolbar .trix-button--icon-redo::before {
+  content: "↷";
+  font-size: 16px;
+}
+
+/* Hide the text labels */
+trix-toolbar .trix-button {
+  text-indent: -9999px;
+  position: relative;
+  width: 32px;
+  height: 32px;
+}
+
+trix-toolbar .trix-button::before {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-indent: 0;
+  display: inline-block;
+}
+
+/* Style the toolbar buttons */
+trix-toolbar .trix-button {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin: 2px;
+  background: white;
+  transition: all 0.2s;
+}
+
+trix-toolbar .trix-button:hover {
+  background: #f0f0f0;
+  border-color: #999;
+}
+
+trix-toolbar .trix-button.trix-active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+trix-toolbar .trix-button.trix-active::before {
+  color: white;
+}
+
+/* Fix dialog buttons text */
+trix-toolbar .trix-dialog input,
+trix-toolbar .trix-dialog button {
+  text-indent: 0;
+}
+
+trix-toolbar .trix-dialog .trix-button {
+  width: auto;
+  text-indent: 0;
+  padding: 8px 12px;
+}
+
+trix-toolbar .trix-dialog .trix-button::before {
+  display: none;
+}
+
+/* Fixed height-40 (10rem/160px) for Trix editor with scrolling */
+.trix-fixed-height trix-editor {
+  height: 20rem !important;
+  max-height: 10rem !important;
+  min-height: 10rem !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  resize: none !important;
+}
+
+/* Ensure the content area is also scrollable */
+.trix-fixed-height trix-editor .trix-content {
+  height: 100% !important;
+  overflow-y: auto !important;
+  padding: 8px !important;
+}
+
+/* Alternative: Target all trix editors if the above doesn't work */
+trix-editor {
+  height: 10rem !important;
+  max-height: 10rem !important;
+  overflow-y: scroll !important;
+  overflow-x: hidden !important;
+}
