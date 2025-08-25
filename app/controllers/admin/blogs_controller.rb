@@ -1,6 +1,5 @@
 module Admin
-  class BlogsController < BaseController
-    before_action :authenticate_admin_user!
+  class BlogsController < Admin::BaseController
     before_action :set_blog, only: [:edit, :update, :destroy]
 
     def index
@@ -11,62 +10,53 @@ module Admin
       @blog = Blog.new
     end
 
- def create
-  @blog = current_admin_user.blogs.new(blog_params)
+    def create
+    @blog = current_admin_user.blogs.new(blog_params)
 
-  case
-  when params[:draft]
-    @blog.published = false
-    @blog.published_at = nil
-  when params[:publish]
-    @blog.published = true
-    @blog.published_at ||= Time.current
-  when params[:schedule]
-    @blog.published = true
-    # published_at is already set from the form
-  end
+    case
+     when params[:draft]
+      @blog.published = false
+      @blog.published_at = nil
+     when params[:publish]
+      @blog.published = true
+      @blog.published_at ||= Time.current
+     when params[:schedule]
+      @blog.published = true
+     # published_at is already set from the form
+     end
 
-  if @blog.save
-    redirect_to admin_blogs_path, notice: "Blog was successfully saved."
-  else
-    render :new, status: :unprocessable_entity
-  end
-end
+     if @blog.save
+      redirect_to admin_blogs_path, notice: "Blog was successfully saved."
+     else
+      render :new, status: :unprocessable_entity
+     end
+    end
 
-def update
-  case
-  when params[:draft]
-    @blog.published = false
-    @blog.published_at = nil
-  when params[:publish]
-    @blog.published = true
-    @blog.published_at ||= Time.current
-  when params[:schedule]
-    @blog.published = true
+    def update
+     case
+     when params[:draft]
+      @blog.published = false
+      @blog.published_at = nil
+     when params[:publish]
+      @blog.published = true
+      @blog.published_at ||= Time.current
+     when params[:schedule]
+      @blog.published = true
     # published_at stays as set in the form
-  end
+    end
 
-  if @blog.update(blog_params)
-    redirect_to admin_blogs_path, notice: "Blog was successfully updated."
-  else
-    render :edit, status: :unprocessable_entity
-  end
-end
-
-
+    if @blog.update(blog_params)
+     redirect_to admin_blogs_path, notice: "Blog was successfully updated."
+    else
+     render :edit, status: :unprocessable_entity
+    end
+    end
 
     def show
      @blog = Blog.find_by(slug: params[:id])
      redirect_to admin_blogs_path, notice: "Viewing blog in admin is not supported" 
     end
 
-    # def update
-    #   if @blog.update(blog_params)
-    #     redirect_to admin_blogs_path, notice: "Blog updated successfully"
-    #   else
-    #     render :edit
-    #   end
-    # end
     def destroy
      @blog = Blog.find_by(slug: params[:id])
       if @blog
