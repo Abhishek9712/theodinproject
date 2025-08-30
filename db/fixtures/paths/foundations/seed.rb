@@ -23,6 +23,19 @@ course = path.add_course do |course|
 end
 
 # +++++++++++++++++++++++++++++++
+# SECTION - GitHub
+# +++++++++++++++++++++++++++++++
+course.add_section do |section|
+  section.title = 'GitHub'
+  section.description = 'Learn how to use GitHub, a platform for version control and collaboration.'
+  section.identifier_uuid = 'fe40a13b-bd70-4559-a649-3356a4ea8a02'
+
+  section.add_lessons(
+    github_lessons.fetch('intro to GitHub')
+  )
+end
+
+# +++++++++++++++++++++++++++++++
 # SECTION - Linux
 # +++++++++++++++++++++++++++++++
 course.add_section do |section|
