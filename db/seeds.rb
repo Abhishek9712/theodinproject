@@ -1,4 +1,5 @@
 # === Load LESSONS ===
+load './db/fixtures/lessons/foundation_github.rb'
 load './db/fixtures/lessons/foundation_linux.rb'
 load './db/fixtures/lessons/foundation_git.rb'
 load './db/fixtures/lessons/foundation_docker.rb'
