@@ -6,10 +6,7 @@ class CoursesController < ApplicationController
     @course = @path.courses.friendly.find(params[:id])
     @sections = @course.sections.includes(:lessons)
 
-    # Add leaderboard data for courses that should have leaderboards
-    if ["foundations", "data-engineering", "python-backend"].include?(@course.slug)
-      @leaderboard = fetch_leaderboard_data(@course)
-    end
+    @leaderboard = fetch_leaderboard_data(@course)
 
     mark_completed_lessons
   end
