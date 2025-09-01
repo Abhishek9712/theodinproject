@@ -1,0 +1,101 @@
+<div class="flex space-x-6 border-b border-gray-200 dark:border-gray-700 mb-4">
+  <!-- Link back to Submission Approvals -->
+  <%= link_to "Submission Approvals",
+      admin_approvals_path,
+      class: "text-1xl font-bold text-gray-500 dark:text-gray-400 py-2 hover:text-gray-900 dark:hover:text-gray-100" %>
+
+  <!-- Current Page (Career Service Requests) -->
+  <h1 class="text-1xl font-bold text-gray-900 dark:text-gray-100 py-2">
+    Career Service Requests
+  </h1>
+</div>
+
+
+  <!-- Status Filter Tabs -->
+  <div class="flex space-x-4 mb-6">
+    <%= link_to "All", admin_career_service_requests_path, 
+        class: "px-4 py-2 rounded-md text-sm font-medium #{'bg-blue-600 text-white' if params[:status].blank?} #{'bg-gray-200 text-gray-700 hover:bg-gray-300' if params[:status].present?}" %>
+    <%= link_to "Pending", admin_career_service_requests_path(status: 'pending'), 
+        class: "px-4 py-2 rounded-md text-sm font-medium #{'bg-blue-600 text-white' if params[:status] == 'pending'} #{'bg-gray-200 text-gray-700 hover:bg-gray-300' if params[:status] != 'pending'}" %>
+  </div>
+
+  <div class="mt-8 flow-root">
+  <% if @requests.any? %>
+    <div class="-mx-4 -my-2 overflow-x-auto sm:-mx-6 max-w-6xl px-6">
+      <div class="inline-block min-w-full py-2 align-middle">
+        <table class="min-w-full divide-y divide-gray-300 dark:divide-gray-700">
+          <thead>
+            <tr class="text-gray-800 dark:text-gray-300">
+              <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold sm:pl-0">User</th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">mobile_number</th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Service</th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Cost</th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Created</th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Status</th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+            <% @requests.each do |request| %>
+              <tr id="<%= dom_id(request) %>">
+                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 dark:text-gray-300 sm:pl-0">
+                  <%= request.user.username %>
+                  <div class="text-xs text-gray-500 dark:text-gray-400">
+                    <%= request.user.email %>
+                  </div>
+                </td>
+                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
+                  <%= request.user.mobile_number %> &nbsp;&nbsp;&nbsp;<%= link_to "↗️", "https://wa.me/91#{request.user.mobile_number}",
+                  target: "_blank",
+                  rel: "noopener",
+                  class: "text-sm text-gray-700 dark:text-gray-300 sm:col-span-2 " %>
+                </td>
+
+                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
+                  <%= request.career_service.name %>
+                </td>
+
+                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
+                  <%= request.monkcoins_deducted %> 🪙
+                </td>
+
+                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
+                  <span title="<%= request.created_at %>">
+                    <%= request.created_at.strftime("%d %b %Y, %I:%M %p") %>
+                  </span>
+                </td>
+
+                <!-- Actions Column -->
+                <td class="px-3 py-3.5 text-left text-sm font-semibold">
+                  <div class="flex space-x-2">
+                    <% if request.pending? %>
+                      <%= button_to "Approve", approve_admin_career_service_request_path(request), method: :patch, class: "bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm" %>
+                
+                      <%= button_to "Reject", reject_admin_career_service_request_path(request), method: :patch, class: "bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm", data: { turbo_confirm: "Are you sure? This will refund the monkcoins to the user." } %>
+                
+                    <% elsif request.approved? %>
+                      <span class="text-green-600 font-semibold">Approved</span>
+                
+                    <% elsif request.rejected? %>
+                      <span class="text-red-600 font-semibold">Rejected</span>
+                    <% end %>
+                  </div>
+                </td>                
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <% if respond_to?(:pagy) && @pagy %>
+      <div class="pt-4">
+        <%= render PaginationComponent.new(pagy: @pagy, resource_name: 'requests') %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="mt-6 flex flex-col items-center space-y-2 pt-10">
+      <%= inline_svg_tag 'icons/inbox.svg', class: 'h-16 w-16 text-gray-400 dark:text-gray-500', aria: true %>
+      <p class="text-xl text-gray-500 dark:text-gray-400 leading-6">No career service requests found!</p>
+    </div>
+  <% end %>
+</div>

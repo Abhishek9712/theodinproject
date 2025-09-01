@@ -105,11 +105,16 @@ Rails.application.routes.draw do
   resources :notifications, only: %i[index update]
   resource :themes, only: :update
   resources :interview_surveys, only: %i[new create]
-
-  get '/monkcoins', to: 'monkcoins#monkcoins', as: :monkcoins
-
+  
   draw(:admin)
 
   resources :blogs, only: [:index, :show]
+
+
+  resources :career_services, only: [:index, :show] do
+    member do
+      post :request_service
+    end
+  end
 
 end

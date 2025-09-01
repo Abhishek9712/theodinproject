@@ -1,8 +1,8 @@
 namespace :monkcoins do
   desc "Backfill monkcoins for users based on approved project submissions and referrals"
   task backfill: :environment do
-    coins_per_project = 10
-    coins_per_referral = 50
+    coins_per_project = 1000
+    coins_per_referral = 300
 
     puts "Backfilling monkcoins for users..."
 

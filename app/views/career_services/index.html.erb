@@ -1,0 +1,120 @@
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+        Career Services
+      </h1>
+      <p class="text-xl text-gray-600 dark:text-gray-300 mb-6">
+        Unlock your potential with our professional career services
+      </p>
+      <div class="inline-flex items-center space-x-4 bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 px-6 py-3 rounded-full border border-yellow-200 dark:border-yellow-800">
+        <span class="mr-2">🪙</span>
+        Your Balance: <%= current_user.monkcoins %> Monkcoins
+      </div>
+    </div>
+
+    <div class="bg-yellow-50 dark:bg-gray-800 border border-yellow-200 dark:border-gray-700 rounded-xl p-8 text-center mb-16">
+      <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">Need More Monkcoins?</h3>
+      <p class="text-gray-600 dark:text-gray-300 mb-6">
+        You can earn more coins by contributing to the community. Here's how:
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <div class="bg-white/60 dark:bg-gray-900/40 rounded-lg p-4">
+          <div class="text-lg font-semibold text-gray-700 dark:text-gray-100">📝 Submit Projects</div>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Earn <span class="font-bold text-amber-600">100 coins</span> per approved submission</p>
+        </div>
+        <div class="bg-white/60 dark:bg-gray-900/40 rounded-lg p-4">
+          <div class="text-lg font-semibold text-gray-700 dark:text-gray-100">👥 Refer Friends</div>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Earn <span class="font-bold text-amber-600">300 coins</span> for each successful referral</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-16">
+      <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">Available Services</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+        <% @available_services.each do |service| %>
+          <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-200 dark:border-gray-700 flex flex-col">
+            <div class="p-8 flex-grow">
+              <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-yellow-400 to-amber-500 rounded-full flex items-center justify-center">
+                <% case service.service_type %>
+                <% when 'resume_review' %>
+                  <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <% when 'career_counselling' %>
+                  <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path></svg>
+                <% when 'mock_interview' %>
+                  <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                <% else %>
+                  <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2h8z"></path></svg>
+                <% end %>
+              </div>
+
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4 text-center">
+                <%= service.name %>
+              </h3>
+              
+              <p class="text-gray-600 dark:text-gray-300 mb-6 text-center">
+                <%= service.description %>
+              </p>
+            </div>
+            
+            <div class="p-8 pt-0">
+              <div class="text-center mb-6">
+                <div class="text-3xl font-bold text-amber-600 dark:text-amber-400 mb-2">
+                  <%= service.cost_in_monkcoins %> 🪙
+                </div>
+              </div>
+
+              <div class="text-center">
+                <%if @pending_service_ids.include?(service.id) %>
+                  <button disabled class="inline-flex items-center space-x-4 bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 px-6 py-3 rounded-full border border-yellow-200 dark:border-yellow-800">
+                    ⏳ Pending
+                  </button>                                                                                  
+                <% elsif current_user.can_afford?(service) %>
+                  <%= button_to "Book Service", 
+                      request_service_career_service_path(service), 
+                      method: :post,
+                      class: "w-full inline-flex justify-center items-center px-6 py-3 bg-gradient-to-r from-yellow-500 to-amber-600 text-white font-semibold rounded-lg hover:from-yellow-600 hover:to-amber-700 transition-all duration-200 transform hover:scale-105" %>
+                <% else %>
+                  <button disabled class="w-full px-6 py-3 bg-gray-300 dark:bg-gray-700 text-white font-semibold rounded-lg cursor-not-allowed opacity-75">
+                    Need <%= service.cost_in_monkcoins - current_user.monkcoins %> More Coins
+                  </button>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <% unless @coming_soon_services.empty? %>
+      <div class="mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">Coming Soon</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+          <% @coming_soon_services.each do |service| %>
+            <div class="bg-gray-100 dark:bg-gray-800/80 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 opacity-75">
+              <div class="p-8 text-center">
+                <div class="w-16 h-16 mx-auto mb-6 bg-gray-400 dark:bg-gray-600 rounded-full flex items-center justify-center">
+                  <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2h8z"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-600 dark:text-gray-400 mb-4">
+                  <%= service.name %>
+                </h3>
+                <p class="text-gray-500 dark:text-gray-400 mb-6">
+                  <%= service.description %>
+                </p>
+                <div class="text-2xl font-bold text-gray-500 dark:text-gray-400 mb-4">
+                  <%= service.cost_in_monkcoins %> 🪙
+                </div>
+                <span class="inline-flex items-center px-4 py-2 bg-yellow-500 text-white text-sm font-medium rounded-full">
+                  🚀 Coming Soon
+                </span>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+  </div>
+</div>

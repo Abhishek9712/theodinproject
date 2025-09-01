@@ -136,6 +136,19 @@ ActiveRecord::Schema[7.1].define(version: 2025_08_22_102903) do
     t.index ["slug"], name: "index_blogs_on_slug", unique: true
   end
 
+  create_table "career_services", force: :cascade do |t|
+    t.string "name", null: false
+    t.text "description"
+    t.integer "cost_in_monkcoins", null: false
+    t.boolean "active", default: true
+    t.boolean "coming_soon", default: false
+    t.string "service_type"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["active"], name: "index_career_services_on_active"
+    t.index ["service_type"], name: "index_career_services_on_service_type"
+  end
+
   create_table "contents", force: :cascade do |t|
     t.text "body", null: false
     t.bigint "lesson_id", null: false
@@ -325,6 +338,19 @@ ActiveRecord::Schema[7.1].define(version: 2025_08_22_102903) do
     t.index ["slug"], name: "index_paths_on_slug", unique: true
   end
 
+  create_table "pending_career_service_requests", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "career_service_id", null: false
+    t.integer "status", default: 0
+    t.integer "monkcoins_deducted", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["career_service_id"], name: "index_pending_career_service_requests_on_career_service_id"
+    t.index ["created_at"], name: "index_pending_career_service_requests_on_created_at"
+    t.index ["status"], name: "index_pending_career_service_requests_on_status"
+    t.index ["user_id"], name: "index_pending_career_service_requests_on_user_id"
+  end
+
   create_table "points", force: :cascade do |t|
     t.string "discord_id", null: false
     t.integer "points", default: 0, null: false
@@ -436,6 +462,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_08_22_102903) do
   add_foreign_key "likes", "users"
   add_foreign_key "path_prerequisites", "paths"
   add_foreign_key "path_prerequisites", "paths", column: "prerequisite_id"
+  add_foreign_key "pending_career_service_requests", "career_services"
+  add_foreign_key "pending_career_service_requests", "users"
   add_foreign_key "project_submissions", "lessons"
   add_foreign_key "project_submissions", "users"
 

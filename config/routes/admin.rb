@@ -53,4 +53,11 @@ namespace :admin do # rubocop:disable Metrics/BlockLength
     resources :users, only: :index
   end
   resources :blogs
+
+  resources :career_service_requests, only: [:index] do
+    member do
+      patch :approve
+      patch :reject
+    end
+  end
 end

@@ -3,7 +3,12 @@ module Admin
     before_action :set_submission, only: %i[approve reject show]
 
     def index
-      @submissions = ProjectSubmission.order(created_at: :desc)
+      @submissions = case params[:status]
+      when 'pending'
+        ProjectSubmission.where(is_approved: nil).order(created_at: :desc)
+      else
+        ProjectSubmission.all.order(created_at: :desc)
+      end
        @pagy, @submissions = pagy(@submissions, items: 20)
     end
 
