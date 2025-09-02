@@ -1,6 +1,5 @@
 class CareerServicesController < ApplicationController
-  before_action :authenticate_user!
-  before_action :set_career_service, only: [:show, :request_service]
+  before_action :set_career_service, only: [:request_service]
   
   def index
     @available_services = CareerService.available.order(:cost_in_monkcoins)
@@ -9,10 +8,6 @@ class CareerServicesController < ApplicationController
     .where(user_id: current_user.id, status: :pending)
     .pluck(:career_service_id)
     .to_set
-  end
-  
-  def show
-    redirect_to career_services_path unless @career_service.available?
   end
   
   def request_service
@@ -27,7 +22,6 @@ class CareerServicesController < ApplicationController
       if @request.persisted?
         redirect_to career_services_path, notice: "Your #{@career_service.name} request has been submitted successfully!"
       else
-        # Refund monkcoins if request creation failed
         current_user.increment!(:monkcoins, @career_service.cost_in_monkcoins)
         redirect_to career_services_path, alert: "There was an error processing your request. Please try again."
       end

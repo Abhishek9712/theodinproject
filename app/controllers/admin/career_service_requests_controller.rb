@@ -4,18 +4,18 @@ module Admin
       before_action :set_request, only: [:approve, :reject]
       
       def index
-        @requests = PendingCareerServiceRequest.includes(:user, :career_service)
-                                            .recent
-                                            .page(params[:page])
-        
-        @requests = @requests.where(status: params[:status]) if params[:status].present?
+        base_query = PendingCareerServiceRequest
+        .includes(:user, :career_service)
+        .order(created_at: :desc)
+
+        base_query = base_query.where(status: params[:status]) if params[:status].present?
+
+        @pagy, @requests = pagy(base_query, items: 20)
       end
 
       def approve
         if @request.pending?
-          @request.update!(
-            status: 'approved'
-          )
+          @request.update!(status: 'approved')
           redirect_to admin_career_service_requests_path, notice: "Request approved successfully!"
         else
           redirect_to admin_career_service_requests_path, alert: "Request cannot be approved."
@@ -24,9 +24,7 @@ module Admin
       
       def reject
         if @request.pending?
-          @request.update!(
-            status: 'rejected'
-          )
+          @request.update!(status: 'rejected')
           redirect_to admin_career_service_requests_path, notice: "Request rejected and monkcoins refunded."
         else
           redirect_to admin_career_service_requests_path, alert: "Request cannot be rejected."

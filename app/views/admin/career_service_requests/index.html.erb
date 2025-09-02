@@ -86,12 +86,9 @@
         </table>
       </div>
     </div>
-
-    <% if respond_to?(:pagy) && @pagy %>
       <div class="pt-4">
         <%= render PaginationComponent.new(pagy: @pagy, resource_name: 'requests') %>
       </div>
-    <% end %>
   <% else %>
     <div class="mt-6 flex flex-col items-center space-y-2 pt-10">
       <%= inline_svg_tag 'icons/inbox.svg', class: 'h-16 w-16 text-gray-400 dark:text-gray-500', aria: true %>

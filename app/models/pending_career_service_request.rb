@@ -6,8 +6,6 @@ class PendingCareerServiceRequest < ApplicationRecord
     
     validates :monkcoins_deducted, presence: true, numericality: { greater_than: 0 }
     
-    serialize :form_data, JSON
-    
     scope :recent, -> { order(created_at: :desc) }
     
     after_update :send_status_email, if: :saved_change_to_status?
@@ -20,7 +18,6 @@ class PendingCareerServiceRequest < ApplicationRecord
       return false unless can_be_refunded?
       
       user.increment!(:monkcoins, monkcoins_deducted)
-      CareerServiceMailer.refund_processed(self).deliver_now
       true
     end
     

@@ -13,12 +13,6 @@ class CareerServiceMailer < ApplicationMailer
     send_email(@request.user, "Update on your #{@service.name} request")
   end
 
-  def refund_processed(request)
-    @request = request
-    @service = request.career_service
-    send_email(@request.user, "Monkcoins refund processed")
-  end
-
   private
 
   def send_email(user, subject)
