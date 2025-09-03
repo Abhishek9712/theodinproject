@@ -6,8 +6,9 @@
 
       <!-- Career Service Requests tab-like heading -->
       <%= link_to "Career Service Requests", 
-          admin_career_service_requests_path, 
-          class: "text-1xl font-bold text-gray-500 dark:text-gray-400 py-2 hover:text-gray-900 dark:hover:text-gray-100" %>
+      career_services_admin_approvals_path, 
+      class: "text-1xl font-bold text-gray-500 dark:text-gray-400 py-2 hover:text-gray-900 dark:hover:text-gray-100" %>
+
     </div>
 
 
@@ -92,8 +93,9 @@
       </div>
     <% else %>
       <div class="mt-6 flex flex-col items-center space-y-2 pt-10">
-        <p class="text-xl text-gray-500 dark:text-gray-400 leading-6">No learners found!</p>
-      </div>
+      <%= inline_svg_tag 'icons/inbox.svg', class: 'h-16 w-16 text-gray-400 dark:text-gray-500', aria: true %>
+      <p class="text-xl text-gray-500 dark:text-gray-400 leading-6">No project submission found!</p>
+    </div>
     <% end %>
   </div>
 

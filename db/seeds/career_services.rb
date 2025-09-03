@@ -1,5 +1,3 @@
-# db/seeds/career_services.rb
-
 puts "Creating Career Services..."
 
 CareerService.create!([

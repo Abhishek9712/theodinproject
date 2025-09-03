@@ -19,6 +19,7 @@ class ProjectSubmission < ApplicationRecord
   scope :not_removed_by_admin, -> { where(discarded_at: nil) }
   scope :submitted_on, ->(date) { where(created_at: date.all_day) }
   scope :discardable, -> { not_removed_by_admin.where(discard_at: ..Time.zone.now) }
+  scope :recent , -> { order(created_at: :desc) }
 
   def self.sort_by_params(column, direction = 'desc')
     sortable_column = column.presence_in(sortable_columns) || 'created_at'

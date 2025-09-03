@@ -32,7 +32,7 @@
 
     <div class="mb-16">
       <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">Available Services</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8  ">
         <% @available_services.each do |service| %>
           <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-200 dark:border-gray-700 flex flex-col">
             <div class="p-8 flex-grow">
@@ -74,7 +74,7 @@
                   <%= button_to "Book Service", 
                       request_service_career_service_path(service), 
                       method: :post,
-                      class: "w-full inline-flex justify-center items-center px-6 py-3 bg-gradient-to-r from-yellow-500 to-amber-600 text-white font-semibold rounded-lg hover:from-yellow-600 hover:to-amber-700 transition-all duration-200 transform hover:scale-105" %>
+                      class: "w-60 inline-flex justify-center items-center px-1 py-3 bg-gradient-to-r from-yellow-500 to-amber-600 text-white font-semibold rounded-lg hover:from-yellow-600 hover:to-amber-700 transition-all duration-200 transform hover:scale-105" %>
                 <% else %>
                   <button disabled class="w-full px-6 py-3 bg-gray-300 dark:bg-gray-700 text-white font-semibold rounded-lg cursor-not-allowed opacity-75">
                     Need <%= service.cost_in_monkcoins - current_user.monkcoins %> More Coins
@@ -90,7 +90,7 @@
     <% unless @coming_soon_services.empty? %>
       <div class="mb-16">
         <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">Coming Soon</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
           <% @coming_soon_services.each do |service| %>
             <div class="bg-gray-100 dark:bg-gray-800/80 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 opacity-75">
               <div class="p-8 text-center">
@@ -107,7 +107,7 @@
                   <%= service.cost_in_monkcoins %> 🪙
                 </div>
                 <span class="inline-flex items-center px-4 py-2 bg-yellow-500 text-white text-sm font-medium rounded-full">
-                  🚀 Coming Soon
+                  Coming Soon
                 </span>
               </div>
             </div>

@@ -16,7 +16,6 @@ class PendingCareerServiceRequest < ApplicationRecord
     
     def refund_monkcoins!
       return false unless can_be_refunded?
-      
       user.increment!(:monkcoins, monkcoins_deducted)
       true
     end

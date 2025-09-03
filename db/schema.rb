@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_08_22_102903) do
+ActiveRecord::Schema[7.1].define(version: 2025_09_02_113929) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -438,7 +438,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_08_22_102903) do
     t.string "country"
     t.string "operating_system"
     t.string "resume"
-    t.integer "monkcoins"
+    t.integer "monkcoins", default: 0, null: false
     t.string "referrer_email"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
@@ -463,7 +463,6 @@ ActiveRecord::Schema[7.1].define(version: 2025_08_22_102903) do
   add_foreign_key "path_prerequisites", "paths"
   add_foreign_key "path_prerequisites", "paths", column: "prerequisite_id"
   add_foreign_key "pending_career_service_requests", "career_services"
-  add_foreign_key "pending_career_service_requests", "users"
   add_foreign_key "project_submissions", "lessons"
   add_foreign_key "project_submissions", "users"
 
