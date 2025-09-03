@@ -1,5 +1,8 @@
 puts "Creating Career Services..."
 
+
+CareerService.destroy_all
+
 CareerService.create!([
   {
     name: "Offline Resume Review",
