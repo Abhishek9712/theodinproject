@@ -20,7 +20,7 @@ nav_links = [
       { name: 'Feature flags', path: admin_feature_flags_path },
     ]
   },
-  { name: 'Approval', path: admin_approvals_path, icon: 'approve', roles: [:core, :maintainer] },
+  { name: 'Approval', path: admin_approvals_path(status: 'pending'), icon: 'approve', roles: [:core, :maintainer] },
   { name: 'Custom Emails', path: admin_new_email_path, icon: 'emails', roles: [:core ,:maintainer] },
   { name: 'Blogs', path: admin_blogs_path, icon: 'blog', roles: [:core, :maintainer] }
 ]
