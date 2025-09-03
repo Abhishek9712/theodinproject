@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_09_02_113929) do
+ActiveRecord::Schema[7.1].define(version: 2025_09_03_111839) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -345,10 +345,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_09_02_113929) do
     t.integer "monkcoins_deducted", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["career_service_id"], name: "index_pending_career_service_requests_on_career_service_id"
     t.index ["created_at"], name: "index_pending_career_service_requests_on_created_at"
     t.index ["status"], name: "index_pending_career_service_requests_on_status"
-    t.index ["user_id"], name: "index_pending_career_service_requests_on_user_id"
   end
 
   create_table "points", force: :cascade do |t|
@@ -462,7 +460,6 @@ ActiveRecord::Schema[7.1].define(version: 2025_09_02_113929) do
   add_foreign_key "likes", "users"
   add_foreign_key "path_prerequisites", "paths"
   add_foreign_key "path_prerequisites", "paths", column: "prerequisite_id"
-  add_foreign_key "pending_career_service_requests", "career_services"
   add_foreign_key "project_submissions", "lessons"
   add_foreign_key "project_submissions", "users"
 
