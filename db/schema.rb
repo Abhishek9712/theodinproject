@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_09_03_111839) do
+ActiveRecord::Schema[7.1].define(version: 2025_09_03_124103) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -460,6 +460,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_09_03_111839) do
   add_foreign_key "likes", "users"
   add_foreign_key "path_prerequisites", "paths"
   add_foreign_key "path_prerequisites", "paths", column: "prerequisite_id"
+  add_foreign_key "pending_career_service_requests", "users"
   add_foreign_key "project_submissions", "lessons"
   add_foreign_key "project_submissions", "users"
 

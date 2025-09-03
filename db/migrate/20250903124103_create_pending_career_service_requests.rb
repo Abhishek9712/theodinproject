@@ -11,5 +11,6 @@ class CreatePendingCareerServiceRequests < ActiveRecord::Migration[7.0]
 
     add_index :pending_career_service_requests, :status
     add_index :pending_career_service_requests, :created_at
+    add_foreign_key :pending_career_service_requests, :users
   end
 end

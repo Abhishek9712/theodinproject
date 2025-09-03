@@ -38,7 +38,7 @@ module Admin
       if params[:type] == "career_service"
         @requests = PendingCareerServiceRequest.find(params[:id])
       else
-        @project_submission= ProjectSubmission.find(params[:id])
+        @submissions= ProjectSubmission.find(params[:id])
       end
     end
 
@@ -59,7 +59,7 @@ module Admin
       end
 
       UserMailer.approval_email(user, submission).deliver_now
-      redirect_to admin_approvals_path, notice: "Submission approved!"
+      redirect_to admin_approvals_path(status: "pending"), notice: "Submission approved!"
     end
 
     def reject_submission(submission)
@@ -73,18 +73,18 @@ module Admin
     def approve_career_request(request)
       if request.pending?
         request.update!(status: 'approved')
-        redirect_to career_services_admin_approvals_path, notice: "Request approved successfully!"
+        redirect_to career_services_admin_approvals_path(status: "pending"), notice: "Request approved successfully!"
       else
-        redirect_to career_services_admin_approvals_path, alert: "Request cannot be approved."
+        redirect_to career_services_admin_approvals_path(status: "pending"), alert: "Request cannot be approved."
       end
     end
     
     def reject_career_request(request)
       if request.pending?
         request.update!(status: 'rejected')
-        redirect_to career_services_admin_approvals_path, notice: "Request rejected and monkcoins refunded."
+        redirect_to career_services_admin_approvals_path(request, status: "pending"), notice: "Request rejected and monkcoins refunded."
       else
-        redirect_to career_services_admin_approvals_path, alert: "Request cannot be rejected."
+        redirect_to career_services_admin_approvals_path(request, status: "pending"), alert: "Request cannot be rejected."
       end
     end    
   end
