@@ -53,7 +53,7 @@ class User < ApplicationRecord
   has_many :announcements, dependent: nil
   has_many :likes, dependent: :destroy
   has_one_attached :resume
-  has_many :pending_career_service_requests, dependent: :destroy
+  has_many :career_service_requests, dependent: :destroy
   belongs_to :path, optional: true, counter_cache: true
 
   scope :created_after, ->(date) { where(arel_table[:created_at].gt(date)) }

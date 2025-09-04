@@ -1,4 +1,4 @@
-class PendingCareerServiceRequest < ApplicationRecord
+class CareerServiceRequest < ApplicationRecord
     belongs_to :user
     belongs_to :career_service
     

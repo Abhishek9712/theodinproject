@@ -1,11 +1,10 @@
 module Admin
   class ApprovalsController < Admin::BaseController
-    before_action :authorize_admin
     before_action :set_resource, only: %i[approve reject show]
 
     def index
       if params[:type] == "career_service"
-        requests = PendingCareerServiceRequest.includes(:user, :career_service).recent
+        requests = CareerServiceRequest.includes(:user, :career_service).recent
         requests = requests.where(status: params[:status]) if params[:status] == 'pending'
         @pagy, @requests = pagy(requests, items: 20)
         render :_career_index
@@ -19,7 +18,7 @@ module Admin
     def approve
       if @submissions.is_a?(ProjectSubmission)
         approve_submission(@submissions)
-      elsif @requests.is_a?(PendingCareerServiceRequest)
+      elsif @requests.is_a?(CareerServiceRequest)
         approve_career_request(@requests)
       end
     end
@@ -27,7 +26,7 @@ module Admin
     def reject
       if @submissions.is_a?(ProjectSubmission)
         reject_submission(@submissions)
-      elsif @requests.is_a?(PendingCareerServiceRequest)
+      elsif @requests.is_a?(CareerServiceRequest)
         reject_career_request(@requests)
       end
     end
@@ -36,13 +35,13 @@ module Admin
 
     def set_resource
       if params[:type] == "career_service"
-        @requests = PendingCareerServiceRequest.find(params[:id])
+        @requests = CareerServiceRequest.find(params[:id])
       else
         @submissions= ProjectSubmission.find(params[:id])
       end
     end
 
-    def authorize_admin
+    def authenticate_admin_user
       redirect_to admin_root_path unless current_admin_user.core?
     end
 

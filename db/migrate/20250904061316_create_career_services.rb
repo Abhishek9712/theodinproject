@@ -5,7 +5,7 @@ class CreateCareerServices < ActiveRecord::Migration[7.0]
       t.text    :description
       t.integer :cost_in_monkcoins, null: false
       t.boolean :active, default: true
-      t.boolean :coming_soon, default: false
+      t.integer :state, default: 0
       t.string  :service_type
 
       t.timestamps

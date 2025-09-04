@@ -4,7 +4,7 @@ class CareerServicesController < ApplicationController
   def index
     @available_services = CareerService.available.order(:cost_in_monkcoins)
     @coming_soon_services = CareerService.coming_soon.order(:cost_in_monkcoins)
-    @pending_service_ids = PendingCareerServiceRequest
+    @pending_service_ids = CareerServiceRequest
     .where(user_id: current_user.id, status: :pending)
     .pluck(:career_service_id)
     .to_set
@@ -39,7 +39,7 @@ class CareerServicesController < ApplicationController
   end
   
   def create_service_request
-    current_user.pending_career_service_requests.create!(
+    current_user.career_service_requests.create!(
       career_service: @career_service,
       monkcoins_deducted: @career_service.cost_in_monkcoins
     )

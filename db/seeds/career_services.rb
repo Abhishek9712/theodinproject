@@ -31,7 +31,7 @@ CareerService.create!([
     cost_in_monkcoins: 5000,
     service_type: "job_referrals",
     active: true,
-    coming_soon: true
+    state: 1
   }
 ])
 

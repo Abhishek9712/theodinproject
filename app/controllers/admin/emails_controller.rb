@@ -21,7 +21,7 @@ module Admin
 
         submission.update(is_approved: false)
 
-        redirect_to admin_approvals_path, notice: "Submission rejected and custom email sent."
+        redirect_to admin_approvals_path(status: 'pending'), notice: "Submission rejected and custom email sent."
       else
 
         user_ids = params[:user_ids]
