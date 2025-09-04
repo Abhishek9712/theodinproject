@@ -40,11 +40,6 @@ module Admin
         @submissions= ProjectSubmission.find(params[:id])
       end
     end
-
-    def authenticate_admin_user
-      redirect_to admin_root_path unless current_admin_user.core?
-    end
-
    
     def approve_submission(submission)
       submission.update!(is_approved: true)
