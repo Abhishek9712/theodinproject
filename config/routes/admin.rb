@@ -11,6 +11,9 @@ namespace :admin do # rubocop:disable Metrics/BlockLength
         patch :approve
         patch :reject
       end
+      collection do
+        get :career_services, action: :index, defaults: { type: "career_service" }
+      end
     end
   authenticate :admin_user do
     mount Sidekiq::Web => '/sidekiq'
@@ -53,4 +56,5 @@ namespace :admin do # rubocop:disable Metrics/BlockLength
     resources :users, only: :index
   end
   resources :blogs
+  
 end

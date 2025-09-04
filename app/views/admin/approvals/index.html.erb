@@ -1,14 +1,26 @@
-
 <div class="max-w-6xl w-full mx-auto">
-  <div class="sm:flex sm:items-center max-w-6xl">
-    <div class="sm:flex-auto">
-      <h1 class="text-xl font-semibold leading-6 text-gray-800 dark:text-gray-300">Admin Approval page</h1>
+<div class="flex space-x-6 border-b border-gray-200 dark:border-gray-700 mb-4">
+      <!-- Current page -->
+      <h1 class="text-1xl font-bold text-gray-900 dark:text-gray-100 py-2">
+        Submission Approvals
+      </h1>
+
+      <!-- Career Service Requests tab-like heading -->
+      <%= link_to "Career Service Requests", 
+      career_services_admin_approvals_path(status: 'pending'), 
+      class: "text-1xl font-bold text-gray-500 dark:text-gray-400 py-2 hover:text-gray-900 dark:hover:text-gray-100" %>
+
     </div>
+
+
+  <!-- Status Filter Tabs -->
+  <div class="flex space-x-4 mb-6">
+    <%= link_to "All", admin_approvals_path, 
+        class: "px-4 py-2 rounded-md text-sm font-medium #{'bg-blue-600 text-white' if params[:status].blank?} #{'bg-gray-200 text-gray-700 hover:bg-gray-300' if params[:status].present?}" %>
+    <%= link_to "Pending", admin_approvals_path(status: 'pending'), 
+        class: "px-4 py-2 rounded-md text-sm font-medium #{'bg-blue-600 text-white' if params[:status] == 'pending'} #{'bg-gray-200 text-gray-700 hover:bg-gray-300' if params[:status] != 'pending'}" %>
+
   </div>
-
-  <%= form_with url: admin_approvals_path, method: :get, class: 'mt-6 grid w-full grid-cols-1 max-w-6xl', data: { controller: 'autosubmit', action: 'input->autosubmit#debouncedSubmit', turbo_frame: :learner_results } do |form| %>
-
-  <% end %>
 
   <div class="mt-8 flow-root">
     <% if @submissions.any? %>
@@ -59,16 +71,16 @@
                 </td>
                 <td class="px-3 py-3.5 text-left text-sm font-semibold">
                  <div class="flex space-x-2">
-                   <% if submission.is_approved.nil? %>
-                    <%= button_to "Approve", approve_admin_approval_path(submission), method: :patch, class: "bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm" %>
-                    <%= button_to "Reject", reject_admin_approval_path(submission), method: :patch, class: "bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm" %>
+                 <% if submission.is_approved.nil? %>
+                 <%= button_to "Approve", approve_admin_approval_path(submission), method: :patch, class: "bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm" %>
+                 <%= button_to "Reject", reject_admin_approval_path(submission), method: :patch, class: "bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm" %>
 
-                   <% elsif submission.is_approved? %>
-                    <span class="text-green-600 font-semibold"> Approved</span>
+                <% elsif submission.is_approved? %>
+                 <span class="text-green-600 font-semibold"> Approved</span>
 
-                   <% else %>
-                    <span class="text-red-600 font-semibold">Rejected</span>
-                   <% end %>
+                <% else %>
+                 <span class="text-red-600 font-semibold">Rejected</span>
+                <% end %>
                  </div>
                </td>
               </tr>
@@ -82,11 +94,11 @@
       </div>
     <% else %>
       <div class="mt-6 flex flex-col items-center space-y-2 pt-10">
-        <p class="text-xl text-gray-500 dark:text-gray-400 leading-6">No learners found!</p>
-      </div>
+      <%= inline_svg_tag 'icons/inbox.svg', class: 'h-16 w-16 text-gray-400 dark:text-gray-500', aria: true %>
+      <p class="text-xl text-gray-500 dark:text-gray-400 leading-6">No project submission found!</p>
+    </div>
     <% end %>
   </div>
 </div>
-
 
 

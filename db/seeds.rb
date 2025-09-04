@@ -30,3 +30,6 @@ load './db/seeds/update_course_counts.rb'
 
 # ADDS new feature flags to Flipper
 load './db/seeds/feature_flags.rb'
+
+# GENERATE career services
+load './db/seeds/career_services.rb'

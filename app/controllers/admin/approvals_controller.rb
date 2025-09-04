@@ -1,45 +1,85 @@
 module Admin
   class ApprovalsController < Admin::BaseController
-    before_action :set_submission, only: %i[approve reject show]
+    before_action :set_resource, only: %i[approve reject show]
 
     def index
-      @submissions = ProjectSubmission.order(created_at: :desc)
-       @pagy, @submissions = pagy(@submissions, items: 20)
+      if params[:type] == "career_service"
+        requests = CareerServiceRequest.includes(:user, :career_service).recent
+        requests = requests.where(status: params[:status]) if params[:status] == 'pending'
+        @pagy, @requests = pagy(requests, items: 20)
+        render :_career_index
+      else
+        submissions = ProjectSubmission.recent
+        submissions = submissions.where(is_approved: nil) if params[:status] == 'pending'
+        @pagy, @submissions = pagy(submissions, items: 20)
+      end
     end
 
     def approve
-
-      update_submission(true, 'Submission approved!')
+      if @submissions.is_a?(ProjectSubmission)
+        approve_submission(@submissions)
+      elsif @requests.is_a?(CareerServiceRequest)
+        approve_career_request(@requests)
+      end
     end
 
     def reject
-      redirect_to admin_new_email_path(
-        submission_id: @project_submission.id,
-        user_id: @project_submission.user.id
-      )
+      if @submissions.is_a?(ProjectSubmission)
+        reject_submission(@submissions)
+      elsif @requests.is_a?(CareerServiceRequest)
+        reject_career_request(@requests)
+      end
     end
 
     private
 
-    def set_submission
-      @project_submission = ProjectSubmission.find(params[:id])
-    end
-
-    def update_submission(status, message)
-      @project_submission.update(is_approved: status)
-      if status
-        user = @project_submission.user
-        user.increment!(:monkcoins, 10)
-        if @project_submission.lesson_id == 2 && user.referrer_email.present?
-          referring_user = User.find_by(email: user.referrer_email)
-          referring_user.increment!(:monkcoins, 50) if referring_user
-        end
-        UserMailer.approval_email(@project_submission.user, @project_submission).deliver_now
+    def set_resource
+      if params[:type] == "career_service"
+        @requests = CareerServiceRequest.find(params[:id])
       else
-        UserMailer.rejection_email(@project_submission.user, @project_submission).deliver_now
+        @submissions= ProjectSubmission.find(params[:id])
+      end
+    end
+   
+    def approve_submission(submission)
+      submission.update!(is_approved: true)
+      user = submission.user
+      user.increment!(:monkcoins, 100)
+
+      if submission.lesson_id == 2 && user.referrer_email.present?
+        if (ref_user = User.find_by(email: user.referrer_email))
+          ref_user.increment!(:monkcoins, 300)
+        end
       end
 
-      redirect_to admin_approvals_path, notice: message
+      UserMailer.approval_email(user, submission).deliver_now
+      redirect_to admin_approvals_path(status: "pending"), notice: "Submission approved!"
     end
+
+    def reject_submission(submission)
+      redirect_to admin_new_email_path(
+        submission_id: submission.id,
+        user_id: submission.user.id
+      )
+    end
+
+    
+    def approve_career_request(request)
+      if request.pending?
+        request.update!(status: 'approved')
+        redirect_to career_services_admin_approvals_path(status: "pending"), notice: "Request approved successfully!"
+      else
+        redirect_to career_services_admin_approvals_path(status: "pending"), alert: "Request cannot be approved."
+      end
+    end
+    
+    def reject_career_request(request)
+      if request.pending?
+        request.update!(status: 'rejected')
+        redirect_to career_services_admin_approvals_path(request, status: "pending"), notice: "Request rejected and monkcoins refunded."
+      else
+        redirect_to career_services_admin_approvals_path(request, status: "pending"), alert: "Request cannot be rejected."
+      end
+    end    
   end
 end

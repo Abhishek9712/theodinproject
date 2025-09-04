@@ -1,0 +1,13 @@
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <%= render "header", balance: current_user.monkcoins %>
+
+    <%= render "earn_monkcoins" %>
+
+    <%= render "available_services", services: @available_services, pending_service_ids: @pending_service_ids %>
+
+    <%= render "coming_soon_services", services: @coming_soon_services if @coming_soon_services.any? %>
+
+  </div>
+</div>

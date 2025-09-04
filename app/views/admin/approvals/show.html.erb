@@ -1,6 +1,6 @@
-<% if @project_submission.images.attached? %>
+<% if @submissions.images.attached? %>
   <div class="flex flex-wrap justify-center gap-4">
-    <% @project_submission.images.each do |image| %>
+    <% @submissions.images.each do |image| %>
       <%= image_tag image, class: 'rounded-md shadow max-w-full h-[200px] w-auto object-contain' %>
     <% end %>
   </div>

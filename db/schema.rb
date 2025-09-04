@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_08_22_102903) do
+ActiveRecord::Schema[7.1].define(version: 2025_09_04_061350) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -134,6 +134,30 @@ ActiveRecord::Schema[7.1].define(version: 2025_08_22_102903) do
     t.datetime "updated_at", null: false
     t.index ["admin_user_id"], name: "index_blogs_on_admin_user_id"
     t.index ["slug"], name: "index_blogs_on_slug", unique: true
+  end
+
+  create_table "career_service_requests", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "career_service_id", null: false
+    t.integer "status", default: 0
+    t.integer "monkcoins_deducted", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_career_service_requests_on_created_at"
+    t.index ["status"], name: "index_career_service_requests_on_status"
+  end
+
+  create_table "career_services", force: :cascade do |t|
+    t.string "name", null: false
+    t.text "description"
+    t.integer "cost_in_monkcoins", null: false
+    t.boolean "active", default: true
+    t.integer "state", default: 0
+    t.string "service_type"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["active"], name: "index_career_services_on_active"
+    t.index ["service_type"], name: "index_career_services_on_service_type"
   end
 
   create_table "contents", force: :cascade do |t|
@@ -412,7 +436,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_08_22_102903) do
     t.string "country"
     t.string "operating_system"
     t.string "resume"
-    t.integer "monkcoins"
+    t.integer "monkcoins", default: 0, null: false
     t.string "referrer_email"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
@@ -424,6 +448,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_08_22_102903) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "announcements", "admin_users", column: "created_by_id"
   add_foreign_key "blogs", "admin_users"
+  add_foreign_key "career_service_requests", "users"
   add_foreign_key "contents", "lessons"
   add_foreign_key "flags", "admin_users", column: "resolved_by_id"
   add_foreign_key "flags", "project_submissions"

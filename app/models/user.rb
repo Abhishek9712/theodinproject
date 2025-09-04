@@ -1,7 +1,6 @@
 require 'csv'
 class User < ApplicationRecord
   include PgSearch::Model
-
   def self.to_csv
       attributes=%w[username email mobile_number college degree graduation_year city state country operating_system ]
       CSV.generate(headers: true) do |csv|
@@ -54,7 +53,7 @@ class User < ApplicationRecord
   has_many :announcements, dependent: nil
   has_many :likes, dependent: :destroy
   has_one_attached :resume
-
+  has_many :career_service_requests, dependent: :destroy
   belongs_to :path, optional: true, counter_cache: true
 
   scope :created_after, ->(date) { where(arel_table[:created_at].gt(date)) }
@@ -137,6 +136,17 @@ class User < ApplicationRecord
 
   def password_required?
     new_record? || password.present?
+  end
+
+  def can_afford?(career_service)
+    monkcoins >= career_service.cost_in_monkcoins
+  end
+  
+  def deduct_monkcoins!(amount)
+    return false if monkcoins < amount
+    
+    decrement!(:monkcoins, amount)
+    true
   end
 
 
