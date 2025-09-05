@@ -13,5 +13,12 @@ class LessonsController < ApplicationController
       @project_submission = current_user.project_submissions.find_by(lesson: @lesson)
       Courses::MarkCompletedLessons.call(user: current_user, lessons: Array(@lesson))
     end
+
+    
+
+    project_name = @lesson.title
+    @text = <<~TEXT
+      Excited to share that I’ve just completed the Project: #{project_name} as part of my learning journey with Datamonk! Learn with me at https://learn.datamonk.dev
+    TEXT
   end
 end
