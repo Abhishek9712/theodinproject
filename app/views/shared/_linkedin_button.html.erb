@@ -9,19 +9,27 @@
       <!-- Suggested Post -->
       <p class="text-gray-700 dark:text-gray-300 mb-6">
          <br><br>
-        Excited to share that I’ve just completed the Project Name as part of my learning journey with Datamonk! This project gave me hands-on experience, helping me apply what I’ve been learning in a practical way. It’s been both challenging and rewarding, and I’m really glad to see my progress step by step.A big shout-out to the Datamonk team – their mentorship, weekly guidance sessions, and real-world projects make the learning experience much more impactful. They also run free internship programs in Generative AI, DevOps, and Data Engineering, which I highly recommend to anyone looking to get industry-ready.You can explore more here : https://learn.datamonk.dev
+        Excited to share that I’ve just completed the <%= @lesson.title %> 
+        as part of my learning journey with Datamonk! This project gave me 
+        hands-on experience, helping me apply what I’ve been learning in a 
+        practical way. It’s been both challenging and rewarding, and I’m really 
+        glad to see my progress step by step.A big shout-out to the Datamonk team – 
+        their mentorship, weekly guidance sessions, and real-world projects make the
+        learning experience much more impactful. They also run free internship programs 
+        in Generative AI, DevOps, and Data Engineering, which I highly recommend to anyone 
+        looking to get industry-ready.You can explore more here : https://learn.datamonk.dev 
       </p>
 
       <!-- Share Button -->
       <%= link_to 'Post on LinkedIn',
-                  "https://www.linkedin.com/sharing/share-offsite/?text=Excited to share that I’ve just completed the Project Name as part of my learning journey with Datamonk! This project gave me hands-on experience, helping me apply what I’ve been learning in a practical way. It’s been both challenging and rewarding, and I’m really glad to see my progress step by step.
+          "https://www.linkedin.com/sharing/share-offsite/?text=Excited to share that I’ve just completed the #{@lesson.title} as part of my learning journey with Datamonk! This project gave me hands-on experience, helping me apply what I’ve been learning in a practical way. It’s been both challenging and rewarding, and I’m really glad to see my progress step by step.
 
-A big shout-out to the Datamonk team – their mentorship, weekly guidance sessions, and real-world projects make the learning experience much more impactful. They also run free internship programs in Generative AI, DevOps, and Data Engineering, which I highly recommend to anyone looking to get industry-ready.
+          A big shout-out to the Datamonk team – their mentorship, weekly guidance sessions, and real-world projects make the learning experience much more impactful. They also run free internship programs in Generative AI, DevOps, and Data Engineering, which I highly recommend to anyone looking to get industry-ready.
 
-You can explore more here : https://learn.datamonk.dev",
-                  target: '_blank',
-                  rel: 'noopener',
-                  class: 'button button--primary rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700' %>
+          You can explore more here :point_right: https://learn.datamonk.dev",
+        target: '_blank',
+        rel: 'noopener',
+        class: 'button button--primary rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700' %>
     </div>
   </div>
 </div>
