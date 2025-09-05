@@ -57,5 +57,43 @@ course.add_section do |section|
   )
 end
 
+course.add_section do |section|
+  section.title = 'OpenAI'
+  section.description = 'Learn how to build modern, high-performance APIs using FastAPI.'
+  section.identifier_uuid = '93de96a5-41c5-4aeb-8b43-11eb84481898'
+
+  section.add_lessons(
+    gen_ai_app_lessons.fetch('OpenAI Intro'),
+    gen_ai_app_lessons.fetch('Function Calling'),
+    gen_ai_app_lessons.fetch('Web Search'),
+    gen_ai_app_lessons.fetch('OpenAI Project')
+  )
+end
+
+course.add_section do |section|
+  section.title = 'Integrations'
+  section.description = 'Learn how to build modern, high-performance APIs using FastAPI.'
+  section.identifier_uuid = '7a64ad97-562c-42de-b7ad-9fc1579eb045'
+
+  section.add_lessons(
+    gen_ai_app_lessons.fetch('MCP'),
+    gen_ai_app_lessons.fetch('VectorDB')
+  )
+end
+
+course.add_section do |section|
+  section.title = 'Langchain'
+  section.description = 'Learn how to build modern, high-performance APIs using FastAPI.'
+  section.identifier_uuid = '8066bcfc-e865-4640-aefd-1801291273af'
+  
+  section.add_lessons(
+    gen_ai_app_lessons.fetch('Langchain Intro'),
+    gen_ai_app_lessons.fetch('Langchain Setup'),
+    gen_ai_app_lessons.fetch('Classifications'),
+    gen_ai_app_lessons.fetch('Langchain Project')
+
+  )
+end
+
 course.delete_removed_seeds
 path.delete_removed_courses
