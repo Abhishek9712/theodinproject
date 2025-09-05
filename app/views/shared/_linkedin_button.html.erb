@@ -8,16 +8,10 @@
     <div class="relative block w-full rounded-lg bg-gray-50 dark:bg-gray-700/50 group single-item p-6">
       <!-- Suggested Post -->
       <p class="text-gray-700 dark:text-gray-300 mb-6">
-         <br><br>
-        Excited to share that I’ve just completed the <strong> project:</strong> <%= @lesson.title %> 
-        as part of my learning journey with Datamonk! This project gave me 
-        hands-on experience, helping me apply what I’ve been learning in a 
-        practical way. It’s been both challenging and rewarding, and I’m really 
-        glad to see my progress step by step.A big shout-out to the Datamonk team – 
-        their mentorship, weekly guidance sessions, and real-world projects make the
-        learning experience much more impactful. They also run free internship programs 
-        in Generative AI, DevOps, and Data Engineering, which I highly recommend to anyone 
-        looking to get industry-ready.You can explore more here : https://learn.datamonk.dev 
+        
+       
+      <%= simple_format(@text) %>
+      <br>
       </p>
 
       <!-- Share Button -->
