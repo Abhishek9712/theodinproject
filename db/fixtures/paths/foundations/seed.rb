@@ -49,7 +49,7 @@ course.add_section do |section|
     linux_lessons.fetch('Filesystem navigation & more'),
     linux_lessons.fetch('File System Exercise'),
     linux_lessons.fetch('Search & archiving'),
-    linux_lessons.fetch('Search & archiving exercises.'),
+    linux_lessons.fetch('Search and archiving exercises.'),
     linux_lessons.fetch('Linux Filesystem Permission'),
     linux_lessons.fetch('Linux Filesystem Permission Exercise'),
     linux_lessons.fetch('Installation and Maintenance'),

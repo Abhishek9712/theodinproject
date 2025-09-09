@@ -36,9 +36,9 @@ def linux_lessons
       github_path: '/curriculum2/01_foundation/01_linux/04_search_and_archiving.md',
       identifier_uuid: 'd950a6fe-8d04-4f36-a9d3-1def19e0f7a7',
     },
-    'Search & archiving exercises.' => {
-      title: 'search & archiving exercises.',
-      description: 'search & archiving exercises.',
+    'Search and archiving exercises.' => {
+      title: 'search and archiving exercises.',
+      description: 'search and archiving exercises.',
       is_project: true,
       accepts_submission: true,
       github_path: '/curriculum2/01_foundation/01_linux/04_search_and_archiving_exercises.md',
