@@ -20,16 +20,12 @@
       <h2 class="text-xl font-bold ">Course Content</h2>
 
       <%= link_to url_for(params.permit!.except(:show_sidebar)),
-          class: "close-button ",
-          style: "font-size: 1.5rem; text-decoration: none; display: inline-block; cursor: pointer; transition: transform 0.5s ease;" do %>
+         
+          style: "font-size: 1.5rem; text-decoration: none; display: inline-block;" do %>
         ✕
       <% end %>
 
-      <style>
-        .close-button:active {
-          transform: rotate(90deg);
-        }
-      </style>
+    
     </div>
 
     <%= render @sections, locals: { course: @course } %>
