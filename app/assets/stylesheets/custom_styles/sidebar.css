@@ -1,0 +1,38 @@
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+.sidebar-content {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 30%;
+  height: 100%;
+  overflow-y: auto;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  padding: 20px;
+}
+
+.sidebar-close-button {
+  font-size: 1.5rem;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: transform 0.5s ease;
+}
+
+.sidebar-close-button:active {
+  transform: rotate(90deg);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #928c8c #d1cccc;
+}

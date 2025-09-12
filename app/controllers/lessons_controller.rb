@@ -4,6 +4,9 @@ class LessonsController < ApplicationController
 
   def show
     @lesson = Lesson.find(params[:id])
+     @course = @lesson.course
+    @sections = @course.sections.includes(:lessons)
+
       if @lesson.locked_for?(current_user)
         redirect_to path_course_path(@lesson.path, @lesson.course),
                     alert: 'This lesson is locked until the previous project is approved.'
