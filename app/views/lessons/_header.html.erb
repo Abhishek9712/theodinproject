@@ -1,4 +1,14 @@
 <header class="mb-16 grid grid-cols-12">
+
+    <div class="fixed top-20 left-7 z-50 bg-white dark:bg-gray-900">
+    <%= link_to url_for(params.permit!.merge(show_sidebar: true)),
+        class: "text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-9 w-9">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+
+    <% end %>
+    </div>
   <div class="flex space-y-4 items-center flex-col col-span-full justify-center xl:space-y-0 xl:space-x-4 xl:flex-row xl:justify-start xl:col-start-2">
     <%= render Course::BadgeComponent.new(course: lesson.course, options: {show_badge: true }) %>
 
