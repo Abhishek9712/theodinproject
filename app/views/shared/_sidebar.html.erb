@@ -1,33 +1,21 @@
 <% if params[:show_sidebar] == 'true' %>
-  <%= link_to request.params.except(:show_sidebar),
-      style: "position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 999;" do %>
+
+  <%= link_to request.params.except(:show_sidebar), class: "sidebar-overlay" do %>
+    &nbsp;
   <% end %>
 
-<div style="
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 30%;
-        height: 100%;
-        overflow-y: auto;
-        box-shadow: 2px 0 5px rgba(0,0,0,0.3);
-        z-index: 1000;
-        padding: 20px;
-      "
-     class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-600">
+  <div class="sidebar-content bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-600">
 
     <div class="flex items-center justify-between mb-4">
-      <h2 class="text-xl font-bold ">Course Content</h2>
+      <h2 class="text-xl font-bold">Course Content</h2>
 
       <%= link_to url_for(params.permit!.except(:show_sidebar)),
-         
-          style: "font-size: 1.5rem; text-decoration: none; display: inline-block;" do %>
+          class: "sidebar-close-button" do %>
         ✕
       <% end %>
-
-    
     </div>
 
     <%= render @sections, locals: { course: @course } %>
   </div>
+
 <% end %>
