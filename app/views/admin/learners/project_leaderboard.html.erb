@@ -18,6 +18,7 @@
                 <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold sm:pl-0">Rank</th>
                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Username</th>
                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">GitHub Path</th>
+                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Mobile number</th>
                 <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-0">
                   <span class="sr-only">Actions</span>
                 </th>
@@ -49,6 +50,17 @@
                         <% end %>
                       </span>
                     </td>
+                   <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
+  <span class="font-medium text-blue-600 dark:text-blue-400">
+    <%= leader.mobile_number %>
+  </span>
+  &nbsp;&nbsp;
+  <%= link_to "↗️",
+      "https://wa.me/91#{leader.mobile_number}",
+      target: "_blank",
+      rel: "noopener",
+      class: "text-sm text-gray-700 dark:text-gray-300" %>
+</td>
                   </tr>
                 <% end %>
               </tbody>

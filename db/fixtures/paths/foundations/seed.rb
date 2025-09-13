@@ -91,7 +91,7 @@ course.add_section do |section|
     sqlite_lessons.fetch('SQLite in Everyday Life'),
     sqlite_lessons.fetch('Learn SQL'),
     sqlite_lessons.fetch('Getting Started with SQLite'),
-    sqlite_lessons.fetch('Exercises')
+    sqlite_lessons.fetch('LiteStore')
   )
 end
 
@@ -110,7 +110,7 @@ course.add_section do |section|
     docker_lessons.fetch('Getting Started with Docker'),
     docker_lessons.fetch('Optimizing Dockerfile'),
     docker_lessons.fetch('Docker Compose'),
-    docker_lessons.fetch('Knowledge Check')
+    docker_lessons.fetch('Dockyard')
   )
 end
 # =======================

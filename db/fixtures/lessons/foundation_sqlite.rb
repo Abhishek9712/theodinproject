@@ -28,9 +28,9 @@ def sqlite_lessons
       github_path: '/curriculum2/01_foundation/03_sqlite/04_getting_started_with_sqlite.md',
       identifier_uuid: '68949c4a-dbb2-4bca-bafd-5f4fed181af5',
     },
-    'Exercises' => {
-      title: 'Exercises',
-      description: 'Exercises',
+    'LiteStore' => {
+      title: 'Litestore',
+      description: 'Litestore',
       is_project: true,
       accepts_submission: true,
       github_path: '/curriculum2/01_foundation/03_sqlite/05_exercises.md',
