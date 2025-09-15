@@ -29,7 +29,7 @@ def sqlite_lessons
       identifier_uuid: '68949c4a-dbb2-4bca-bafd-5f4fed181af5',
     },
     'Sqlite' => {
-      title: 'Sqlite',
+      title: 'SQLite',
       description: 'Sqlite',
       is_project: true,
       accepts_submission: true,
