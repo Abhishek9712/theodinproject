@@ -62,7 +62,7 @@ course.add_section do |section|
 
   section.add_lessons(
     data_engineering_lessons.fetch('End-to-End Data Engineering Intro'),
-    data_engineering_lessons.fetch('End-to-End Project')
+    data_engineering_lessons.fetch('Weather API')
   )
 end
 

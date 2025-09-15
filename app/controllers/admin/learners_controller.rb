@@ -77,7 +77,7 @@ module Admin
 
           sql = <<-SQL
 
-            SELECT ps.user_id, u.username, ps.max_lesson_id, l.github_path
+            SELECT ps.user_id, u.username,u.mobile_number, ps.max_lesson_id, l.github_path
             FROM (
             SELECT user_id, MAX(lesson_id) AS max_lesson_id
             FROM project_submissions

@@ -41,9 +41,9 @@ def data_engineering_lessons
       identifier_uuid: 'faa7a7a1-f8c8-4f20-af4e-b7c66c8e8b98',
     },
 
-    'End-to-End Project' => {
-      title: 'End-to-End Project',
-      description: 'End-to-End Project',
+    'Weather API' => {
+      title: 'Weather API',
+      description: 'Weather API',
       is_project: true,
       accepts_submission: true,
       github_path: '/curriculum2/03_data_engg/03_data_engineering_end_to_end/01_project.md',
