@@ -42,9 +42,9 @@ def docker_lessons
       github_path: '/curriculum2/01_foundation/04_docker/06_docker_compose.md',
       identifier_uuid: '649565c1-bc9a-40b7-bed7-2c0242d7d271',
     },
-    'Dockyard' => {
-      title: 'Dockyard',
-      description: 'Dockyard',
+    'Docker' => {
+      title: 'Docker',
+      description: 'Docker',
       is_project: true,
       accepts_submission: true,
       github_path: '/curriculum2/01_foundation/04_docker/07_knowledge_check.md',
