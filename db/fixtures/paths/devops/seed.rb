@@ -24,8 +24,8 @@ end
 # SECTION - GitHub Action
 # ===========================
 course.add_section do |section|
-  section.title = 'Github action course'
-  section.description = 'Github action course'
+  section.title = 'Devops Fundamentals'
+  section.description = 'Devops Fundamentals'
   section.identifier_uuid = 'b39004e7-8aef-420b-97d4-bf9d9a15281c'
 
   section.add_lessons(
