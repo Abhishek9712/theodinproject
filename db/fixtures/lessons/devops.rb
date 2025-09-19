@@ -22,17 +22,17 @@ def devops_lessons
       identifier_uuid: '2e5d7b71-3f05-4ae3-a15f-37f5e6efbef9',
     },
 
-       'Project 1' => {
-      title: 'Project 1',
-      description: 'Project 1',
+       'Github Action' => {
+      title: 'Github Action',
+      description: 'Github Action',
       is_project: true,
       accepts_submission: true,
       github_path: '/curriculum2/08_devops/Github Action/04_project.md',
       identifier_uuid: '4603d032-6d01-490c-9530-653a9f436ebd',
     },
-       'Project 2' => {
-      title: 'Project 2',
-      description: 'Project 2',
+       'Linting' => {
+      title: 'Linting',
+      description: 'Linting',
       is_project: true,
       accepts_submission: true,
       github_path: '/curriculum2/08_devops/Github Action/05_project.md',
@@ -66,9 +66,9 @@ def devops_lessons
       github_path: '/curriculum2/08_devops/terraform/04_HCP_Terraform.md',
       identifier_uuid: '869d6ecb-09b0-4553-8c14-60f35835dff8',
     },
-       'Project' => {
-      title: 'Project',
-      description: 'Project',
+       'Terraform' => {
+      title: 'Terraform',
+      description: 'Terraform',
       is_project: true,
       accepts_submission: true,
       github_path: '/curriculum2/08_devops/terraform/05_project.md',
@@ -90,9 +90,9 @@ def devops_lessons
       identifier_uuid: '0497763b-9b70-4c38-af72-26377bf96c40',
     },
 
-      'Project 1' => {
-      title: 'Project 1',
-      description: 'Project 1',
+      'Ansible FireWall' => {
+      title: 'Ansible FireWall',
+      description: 'Ansible FireWall',
       is_project: true,
       accepts_submission: true,
       github_path: '/curriculum2/08_devops/ansible/03_project.md',
@@ -123,9 +123,9 @@ def devops_lessons
       identifier_uuid: '684bea85-b706-45aa-8a88-c0b838cdd1f0',
     },
 
-    'Final Project' => {
-      title: 'Final Project',
-      description: 'Coming Soon',
+    'Ansible User Managment' => {
+      title: 'Ansible User Managment',
+      description: 'Ansible User Managment',
       is_project: true,
       accepts_submission: true,
       github_path: '/curriculum2/08_devops/ansible/07_Final_project.md',

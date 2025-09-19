@@ -32,8 +32,8 @@ course.add_section do |section|
     devops_lessons.fetch('What is Devops'),
     devops_lessons.fetch('Basic Knowledge'),
     devops_lessons.fetch('First Workflow'),
-    devops_lessons.fetch('Project 1'),
-    devops_lessons.fetch('Project 2')
+    devops_lessons.fetch('Github Action'),
+    devops_lessons.fetch('Linting')
   )
 end
 
@@ -50,7 +50,7 @@ course.add_section do |section|
     devops_lessons.fetch('Terraform infra Creation'),
     devops_lessons.fetch('Terraform Manage infra'),
     devops_lessons.fetch('HCP Terraform'),
-    devops_lessons.fetch('Project')
+    devops_lessons.fetch('Terraform')
   )
 end
 
@@ -65,11 +65,11 @@ course.add_section do |section|
   section.add_lessons(
     devops_lessons.fetch('Basic Ansible'),
     devops_lessons.fetch('Your First Play Playbook'),
-    devops_lessons.fetch('Project 1'),
+    devops_lessons.fetch('Ansible FireWall'),
     devops_lessons.fetch('Ad Hoc Commands and Tags'),
     devops_lessons.fetch('Loops and Conditionals'),
     devops_lessons.fetch('Roles in Ansible'),
-    devops_lessons.fetch('Final Project')
+    devops_lessons.fetch('Ansible User Managment')
   )
 end
 
